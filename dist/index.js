@@ -54,7 +54,7 @@ function getLatestVersionUrl() {
                 else {
                     resolve(String(res.headers["location"]));
                 }
-            });
+            }).on("error", reject);
         });
     });
 }

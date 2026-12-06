@@ -45,7 +45,7 @@ async function getLatestVersionUrl(): Promise<string> {
       } else {
         resolve(String(res.headers["location"]));
       }
-    });
+    }).on("error", reject);
   });
 }
 
