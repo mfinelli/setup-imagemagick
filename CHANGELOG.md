@@ -1,5 +1,9 @@
 # setup-imagemagick changelog
 
+## v9.0.0 (2026/12/21)
+
+Fix download URL (upstream removed the `gcc-` from the AppImage artifact name).
+
 ## v8.0.0 (2026/07/02)
 
 Switch downloads URL to GitHub (see:
