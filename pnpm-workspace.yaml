@@ -1,6 +1,2 @@
 ---
 minimumReleaseAge: 4320 # 3 days
-
-allowBuilds:
-  '@parcel/watcher': false
-  unrs-resolver: false

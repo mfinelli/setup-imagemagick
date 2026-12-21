@@ -7,7 +7,8 @@
     "rootDir": "src",
     "sourceMap": true,
     "strict": true,
-    "noImplicitAny": true
+    "noImplicitAny": true,
+    "types": ["node"]
   },
-  "exclude": ["lib", "node_modules", "**/*.test.ts"]
+  "exclude": ["lib", "node_modules", "**/*.test.ts", "vitest.config.ts"]
 }
