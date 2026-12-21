@@ -27,7 +27,7 @@
   "dependencies": {
     "@actions/cache": "^5.3.0",
     "@actions/core": "^2.0.3",
-    "@actions/exec": "^2.0.0",
+    "@actions/exec": "^3.0.0",
     "@actions/io": "^2.0.0",
     "@actions/tool-cache": "^2.0.2"
   },
