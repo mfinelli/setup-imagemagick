@@ -95,7 +95,7 @@ function run() {
                 let latestUrl = yield getLatestVersionUrl();
                 let version = (0, util_1.extractVersionFromUrl)(latestUrl);
                 core.info("Downloading version " + version);
-                const magickPath = yield tc.downloadTool(`${LINUX_URL_BASE}/releases/download/${version}/ImageMagick-${version}-gcc-x86_64.AppImage`);
+                const magickPath = yield tc.downloadTool(`${LINUX_URL_BASE}/releases/download/${version}/ImageMagick-${version}-x86_64.AppImage`);
                 yield io.mv(magickPath, `${binPath}/magick`);
                 exec.exec("chmod", ["+x", `${binPath}/magick`]);
                 if (doCache && cacheRestored === undefined) {
