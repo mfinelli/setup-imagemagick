@@ -100733,7 +100733,9 @@ async function run() {
             let latestUrl = await getLatestVersionUrl();
             let version = extractVersionFromUrl(latestUrl);
             info("Downloading version " + version);
-            const magickPath = await downloadTool(`${LINUX_URL_BASE}/releases/download/${version}/ImageMagick-${version}-gcc-x86_64.AppImage`);
+            let filename = `ImageMagick-${version}-x86_64.AppImage`;
+            info("Full filename: " + filename);
+            const magickPath = await downloadTool(`${LINUX_URL_BASE}/releases/download/${version}/${filename}`);
             await mv(magickPath, `${binPath}/magick`);
             exec("chmod", ["+x", `${binPath}/magick`]);
             if (doCache && cacheRestored === undefined) {

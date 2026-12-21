@@ -88,8 +88,10 @@ async function run(): Promise<void> {
       let latestUrl = await getLatestVersionUrl();
       let version = extractVersionFromUrl(latestUrl);
       core.info("Downloading version " + version);
+      let filename = `ImageMagick-${version}-x86_64.AppImage`;
+      core.info("Full filename: " + filename);
       const magickPath = await tc.downloadTool(
-        `${LINUX_URL_BASE}/releases/download/${version}/ImageMagick-${version}-x86_64.AppImage`,
+        `${LINUX_URL_BASE}/releases/download/${version}/${filename}`,
       );
       await io.mv(magickPath, `${binPath}/magick`);
       exec.exec("chmod", ["+x", `${binPath}/magick`]);
