@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { extractVersionFromUrl } from "./util";
+import { extractVersionFromUrl } from "./util.js";
 
 describe("extractVersionFromUrl", () => {
   test("returns the expected version", () => {
