@@ -5180,7 +5180,7 @@ exports.Agent = Agent;
 
 /***/ },
 
-/***/ 2889
+/***/ 1492
 (module, exports, __nccwpck_require__) {
 
 /* eslint-env browser */
@@ -5440,7 +5440,7 @@ function localstorage() {
 	}
 }
 
-module.exports = __nccwpck_require__(9792)(exports);
+module.exports = __nccwpck_require__(315)(exports);
 
 const {formatters} = module.exports;
 
@@ -5459,7 +5459,7 @@ formatters.j = function (v) {
 
 /***/ },
 
-/***/ 9792
+/***/ 315
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 
@@ -5758,7 +5758,7 @@ module.exports = setup;
 
 /***/ },
 
-/***/ 7401
+/***/ 6136
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 /**
@@ -5767,15 +5767,15 @@ module.exports = setup;
  */
 
 if (typeof process === 'undefined' || process.type === 'renderer' || process.browser === true || process.__nwjs) {
-	module.exports = __nccwpck_require__(2889);
+	module.exports = __nccwpck_require__(1492);
 } else {
-	module.exports = __nccwpck_require__(1633);
+	module.exports = __nccwpck_require__(7894);
 }
 
 
 /***/ },
 
-/***/ 1633
+/***/ 7894
 (module, exports, __nccwpck_require__) {
 
 /**
@@ -5809,7 +5809,7 @@ exports.colors = [6, 2, 3, 4, 5, 1];
 try {
 	// Optional dependency (as in, doesn't need to be installed, NOT like optionalDependencies in package.json)
 	// eslint-disable-next-line import/no-extraneous-dependencies
-	const supportsColor = __nccwpck_require__(2364);
+	const supportsColor = __nccwpck_require__(5599);
 
 	if (supportsColor && (supportsColor.stderr || supportsColor).level >= 2) {
 		exports.colors = [
@@ -6017,7 +6017,7 @@ function init(debug) {
 	}
 }
 
-module.exports = __nccwpck_require__(9792)(exports);
+module.exports = __nccwpck_require__(315)(exports);
 
 const {formatters} = module.exports;
 
@@ -6045,22 +6045,7 @@ formatters.O = function (v) {
 
 /***/ },
 
-/***/ 376
-(module) {
-
-
-
-module.exports = (flag, argv = process.argv) => {
-	const prefix = flag.startsWith('-') ? '' : (flag.length === 1 ? '-' : '--');
-	const position = argv.indexOf(prefix + flag);
-	const terminatorPosition = argv.indexOf('--');
-	return position !== -1 && (terminatorPosition === -1 || position < terminatorPosition);
-};
-
-
-/***/ },
-
-/***/ 7961
+/***/ 4528
 (__unused_webpack_module, exports, __nccwpck_require__) {
 
 
@@ -6094,7 +6079,7 @@ Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.HttpProxyAgent = void 0;
 const net = __importStar(__nccwpck_require__(9278));
 const tls = __importStar(__nccwpck_require__(4756));
-const debug_1 = __importDefault(__nccwpck_require__(7401));
+const debug_1 = __importDefault(__nccwpck_require__(6136));
 const events_1 = __nccwpck_require__(4434);
 const agent_base_1 = __nccwpck_require__(2495);
 const url_1 = __nccwpck_require__(7016);
@@ -6214,7 +6199,7 @@ function omit(obj, ...keys) {
 
 /***/ },
 
-/***/ 5831
+/***/ 8310
 (__unused_webpack_module, exports, __nccwpck_require__) {
 
 
@@ -6249,10 +6234,10 @@ exports.HttpsProxyAgent = void 0;
 const net = __importStar(__nccwpck_require__(9278));
 const tls = __importStar(__nccwpck_require__(4756));
 const assert_1 = __importDefault(__nccwpck_require__(2613));
-const debug_1 = __importDefault(__nccwpck_require__(7401));
+const debug_1 = __importDefault(__nccwpck_require__(6136));
 const agent_base_1 = __nccwpck_require__(2495);
 const url_1 = __nccwpck_require__(7016);
-const parse_proxy_response_1 = __nccwpck_require__(4693);
+const parse_proxy_response_1 = __nccwpck_require__(270);
 const debug = (0, debug_1.default)('https-proxy-agent');
 const setServernameFromNonIpHost = (options) => {
     if (options.servername === undefined &&
@@ -6400,7 +6385,7 @@ function omit(obj, ...keys) {
 
 /***/ },
 
-/***/ 4693
+/***/ 270
 (__unused_webpack_module, exports, __nccwpck_require__) {
 
 
@@ -6409,7 +6394,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.parseProxyResponse = void 0;
-const debug_1 = __importDefault(__nccwpck_require__(7401));
+const debug_1 = __importDefault(__nccwpck_require__(6136));
 const debug = (0, debug_1.default)('https-proxy-agent:parse-proxy-response');
 function parseProxyResponse(socket) {
     return new Promise((resolve, reject) => {
@@ -9911,165 +9896,6 @@ const validRange = (range, options) => {
   }
 }
 module.exports = validRange
-
-
-/***/ },
-
-/***/ 2364
-(module, __unused_webpack_exports, __nccwpck_require__) {
-
-
-const os = __nccwpck_require__(857);
-const tty = __nccwpck_require__(2018);
-const hasFlag = __nccwpck_require__(376);
-
-const {env} = process;
-
-let flagForceColor;
-if (hasFlag('no-color') ||
-	hasFlag('no-colors') ||
-	hasFlag('color=false') ||
-	hasFlag('color=never')) {
-	flagForceColor = 0;
-} else if (hasFlag('color') ||
-	hasFlag('colors') ||
-	hasFlag('color=true') ||
-	hasFlag('color=always')) {
-	flagForceColor = 1;
-}
-
-function envForceColor() {
-	if ('FORCE_COLOR' in env) {
-		if (env.FORCE_COLOR === 'true') {
-			return 1;
-		}
-
-		if (env.FORCE_COLOR === 'false') {
-			return 0;
-		}
-
-		return env.FORCE_COLOR.length === 0 ? 1 : Math.min(Number.parseInt(env.FORCE_COLOR, 10), 3);
-	}
-}
-
-function translateLevel(level) {
-	if (level === 0) {
-		return false;
-	}
-
-	return {
-		level,
-		hasBasic: true,
-		has256: level >= 2,
-		has16m: level >= 3
-	};
-}
-
-function supportsColor(haveStream, {streamIsTTY, sniffFlags = true} = {}) {
-	const noFlagForceColor = envForceColor();
-	if (noFlagForceColor !== undefined) {
-		flagForceColor = noFlagForceColor;
-	}
-
-	const forceColor = sniffFlags ? flagForceColor : noFlagForceColor;
-
-	if (forceColor === 0) {
-		return 0;
-	}
-
-	if (sniffFlags) {
-		if (hasFlag('color=16m') ||
-			hasFlag('color=full') ||
-			hasFlag('color=truecolor')) {
-			return 3;
-		}
-
-		if (hasFlag('color=256')) {
-			return 2;
-		}
-	}
-
-	if (haveStream && !streamIsTTY && forceColor === undefined) {
-		return 0;
-	}
-
-	const min = forceColor || 0;
-
-	if (env.TERM === 'dumb') {
-		return min;
-	}
-
-	if (process.platform === 'win32') {
-		// Windows 10 build 10586 is the first Windows release that supports 256 colors.
-		// Windows 10 build 14931 is the first release that supports 16m/TrueColor.
-		const osRelease = os.release().split('.');
-		if (
-			Number(osRelease[0]) >= 10 &&
-			Number(osRelease[2]) >= 10586
-		) {
-			return Number(osRelease[2]) >= 14931 ? 3 : 2;
-		}
-
-		return 1;
-	}
-
-	if ('CI' in env) {
-		if (['TRAVIS', 'CIRCLECI', 'APPVEYOR', 'GITLAB_CI', 'GITHUB_ACTIONS', 'BUILDKITE', 'DRONE'].some(sign => sign in env) || env.CI_NAME === 'codeship') {
-			return 1;
-		}
-
-		return min;
-	}
-
-	if ('TEAMCITY_VERSION' in env) {
-		return /^(9\.(0*[1-9]\d*)\.|\d{2,}\.)/.test(env.TEAMCITY_VERSION) ? 1 : 0;
-	}
-
-	if (env.COLORTERM === 'truecolor') {
-		return 3;
-	}
-
-	if ('TERM_PROGRAM' in env) {
-		const version = Number.parseInt((env.TERM_PROGRAM_VERSION || '').split('.')[0], 10);
-
-		switch (env.TERM_PROGRAM) {
-			case 'iTerm.app':
-				return version >= 3 ? 3 : 2;
-			case 'Apple_Terminal':
-				return 2;
-			// No default
-		}
-	}
-
-	if (/-256(color)?$/i.test(env.TERM)) {
-		return 2;
-	}
-
-	if (/^screen|^xterm|^vt100|^vt220|^rxvt|color|ansi|cygwin|linux/i.test(env.TERM)) {
-		return 1;
-	}
-
-	if ('COLORTERM' in env) {
-		return 1;
-	}
-
-	return min;
-}
-
-function getSupportLevel(stream, options = {}) {
-	const level = supportsColor(stream, {
-		streamIsTTY: stream && stream.isTTY,
-		...options
-	});
-
-	return translateLevel(level);
-}
-
-module.exports = {
-	supportsColor: getSupportLevel,
-	stdout: getSupportLevel({isTTY: tty.isatty(1)}),
-	stderr: getSupportLevel({isTTY: tty.isatty(2)})
-};
 
 
 /***/ },
@@ -38535,6 +38361,14 @@ module.exports = {
 
 /***/ },
 
+/***/ 5599
+(module) {
+
+module.exports = eval("require")("supports-color");
+
+
+/***/ },
+
 /***/ 2613
 (module) {
 
@@ -38710,13 +38544,6 @@ module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:zlib");
 
 /***/ },
 
-/***/ 857
-(module) {
-
-module.exports = __WEBPACK_EXTERNAL_createRequire_require("os");
-
-/***/ },
-
 /***/ 3193
 (module) {
 
@@ -38752,7 +38579,7 @@ module.exports = __WEBPACK_EXTERNAL_createRequire_require("util");
 
 /***/ },
 
-/***/ 3375
+/***/ 974
 (__unused_webpack_module, exports) {
 
 var __webpack_unused_export__;
@@ -38792,7 +38619,7 @@ exports.w = {
 
 /***/ },
 
-/***/ 9334
+/***/ 7521
 (module, __unused_webpack_exports, __nccwpck_require__) {
 
 // This file exists as a CommonJS module to read the version from package.json.
@@ -38800,13 +38627,13 @@ exports.w = {
 // ESLint rules and doesn't work reliably across all Node.js versions.
 // By keeping this as a .cjs file, we can use require() naturally and export
 // the version for the ESM modules to import.
-const packageJson = __nccwpck_require__(6662)
+const packageJson = __nccwpck_require__(8613)
 module.exports = { version: packageJson.version }
 
 
 /***/ },
 
-/***/ 6662
+/***/ 8613
 (module) {
 
 module.exports = /*#__PURE__*/JSON.parse('{"name":"@actions/cache","version":"6.3.0","description":"Actions cache lib","keywords":["github","actions","cache"],"homepage":"https://github.com/actions/toolkit/tree/main/packages/cache","license":"MIT","type":"module","main":"lib/cache.js","types":"lib/cache.d.ts","exports":{".":{"types":"./lib/cache.d.ts","import":"./lib/cache.js"}},"directories":{"lib":"lib","test":"__tests__"},"files":["lib","!.DS_Store"],"publishConfig":{"access":"public"},"repository":{"type":"git","url":"git+https://github.com/actions/toolkit.git","directory":"packages/cache"},"scripts":{"audit-moderate":"npm install && npm audit --json --audit-level=moderate > audit.json","test":"echo \\"Error: run tests from root\\" && exit 1","tsc":"tsc && cp src/internal/shared/package-version.cjs lib/internal/shared/"},"bugs":{"url":"https://github.com/actions/toolkit/issues"},"dependencies":{"@actions/core":"^3.0.1","@actions/exec":"^3.0.0","@actions/glob":"^0.7.0","@actions/http-client":"^4.0.1","@actions/io":"^3.0.2","@azure/core-rest-pipeline":"~1.23.0","@azure/storage-blob":"~12.31.0","@protobuf-ts/runtime-rpc":"^2.11.1","semver":"^7.8.5"},"devDependencies":{"@protobuf-ts/plugin":"^2.11.1","@types/node":"^25.9.8","@types/semver":"^7.8.0","typescript":"^5.9.3"},"overrides":{"uri-js":"npm:uri-js-replace@^1.0.1","node-fetch":"^3.3.2"}}');
@@ -38879,7 +38706,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"name":"@actions/cache","version":"6.
 /******/ 
 /************************************************************************/
 
-// NAMESPACE OBJECT: ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/models/mappers.js
+// NAMESPACE OBJECT: ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/models/mappers.js
 var mappers_namespaceObject = {};
 __nccwpck_require__.r(mappers_namespaceObject);
 __nccwpck_require__.d(mappers_namespaceObject, {
@@ -46004,7 +45831,7 @@ function glob_hashFiles(patterns_1) {
 //# sourceMappingURL=glob.js.map
 // EXTERNAL MODULE: ./node_modules/.pnpm/semver@7.8.6/node_modules/semver/index.js
 var semver = __nccwpck_require__(4271);
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/constants.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/constants.js
 var CacheFilename;
 (function (CacheFilename) {
     CacheFilename["Gzip"] = "cache.tgz";
@@ -46043,7 +45870,7 @@ const CacheFileSizeLimit = 10 * Math.pow(1024, 3); // 10GiB per repository
 // Shared so cache.ts and cacheHttpClient.ts match the same contract value.
 const CacheReadDeniedMessagePrefix = 'cache read denied:';
 //# sourceMappingURL=constants.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/cacheUtils.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/cacheUtils.js
 var cacheUtils_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -46225,7 +46052,7 @@ function getRuntimeToken() {
 //# sourceMappingURL=cacheUtils.js.map
 ;// external "url"
 
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/abort-controller/AbortError.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/abort-controller/AbortError.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -46270,7 +46097,7 @@ class AbortError extends Error {
 
 ;// external "node:process"
 
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/logger/log.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/logger/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -46280,7 +46107,7 @@ function log(message, ...args) {
     __WEBPACK_EXTERNAL_MODULE_node_process_8d178d73_default__.stderr.write(`${__WEBPACK_EXTERNAL_MODULE_node_util_1f093676_default__.format(message, ...args)}${__WEBPACK_EXTERNAL_MODULE_node_os_e12349cb_EOL__}`);
 }
 //# sourceMappingURL=log.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/env.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/env.js
 /* unused harmony import specifier */ var env_process;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -46330,7 +46157,7 @@ const isNodeRuntime = !isBun && !isDeno;
  */
 const isReactNative = false;
 //# sourceMappingURL=env.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/logger/debug.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/logger/debug.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -46517,7 +46344,7 @@ function extend(namespace) {
 }
 /* harmony default export */ const logger_debug = (debugObj);
 //# sourceMappingURL=debug.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/logger/logger.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/logger/logger.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -46643,7 +46470,7 @@ function createClientLogger(namespace) {
     return context.createClientLogger(namespace);
 }
 //# sourceMappingURL=logger.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/httpHeaders.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/httpHeaders.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 function normalizeName(name) {
@@ -46743,7 +46570,7 @@ function createHttpHeaders(rawHeaders) {
     return new HttpHeadersImpl(rawHeaders);
 }
 //# sourceMappingURL=httpHeaders.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/uuidUtils.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/uuidUtils.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -46755,7 +46582,7 @@ function randomUUID() {
     return globalThis.crypto.randomUUID();
 }
 //# sourceMappingURL=uuidUtils.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/pipelineRequest.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/pipelineRequest.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -46811,7 +46638,7 @@ function createPipelineRequest(options) {
     return new PipelineRequestImpl(options);
 }
 //# sourceMappingURL=pipelineRequest.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/pipeline.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/pipeline.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const ValidPhaseNames = new Set(["Deserialize", "Serialize", "Retry", "Sign"]);
@@ -47074,7 +46901,7 @@ function createEmptyPipeline() {
     return HttpPipeline.create();
 }
 //# sourceMappingURL=pipeline.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/object.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/object.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -47089,7 +46916,7 @@ function isObject(input) {
         !(input instanceof Date));
 }
 //# sourceMappingURL=object.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/error.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/error.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -47106,13 +46933,13 @@ function isError(e) {
     return false;
 }
 //# sourceMappingURL=error.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/inspect.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/inspect.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 const custom = __WEBPACK_EXTERNAL_MODULE_node_util_1f093676_inspect__.custom;
 //# sourceMappingURL=inspect.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/sanitizer.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/sanitizer.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -47269,7 +47096,7 @@ class Sanitizer {
     }
 }
 //# sourceMappingURL=sanitizer.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/restError.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/restError.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -47371,13 +47198,13 @@ function isRestError(e) {
 
 ;// external "node:stream"
 
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/log.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 const log_logger = createClientLogger("ts-http-runtime");
 //# sourceMappingURL=log.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/requestBodyHeaders.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/requestBodyHeaders.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -47493,7 +47320,7 @@ function removeRequestBodyHeaders(request) {
     stripRequestBodyHeaders(request, true);
 }
 //# sourceMappingURL=requestBodyHeaders.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/nodeExpectContinue.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/nodeExpectContinue.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -47691,7 +47518,7 @@ function createExpectContinueRequest(options) {
     }
 }
 //# sourceMappingURL=nodeExpectContinue.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/responseBody.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/responseBody.js
 /* unused harmony import specifier */ var logger;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -47856,7 +47683,7 @@ async function disposeResponseBody(response) {
     }
 }
 //# sourceMappingURL=responseBody.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/nodeHttpClient.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/nodeHttpClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -48389,7 +48216,7 @@ function createNodeHttpClient() {
     return new NodeHttpClient();
 }
 //# sourceMappingURL=nodeHttpClient.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/defaultHttpClient.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/defaultHttpClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -48400,7 +48227,7 @@ function createDefaultHttpClient() {
     return createNodeHttpClient();
 }
 //# sourceMappingURL=defaultHttpClient.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/logPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/logPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -48434,7 +48261,7 @@ function logPolicy(options = {}) {
     };
 }
 //# sourceMappingURL=logPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/userAgentPlatform.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/userAgentPlatform.js
 /* unused harmony import specifier */ var userAgentPlatform_os;
 /* unused harmony import specifier */ var userAgentPlatform_process;
 // Copyright (c) Microsoft Corporation.
@@ -48465,7 +48292,7 @@ async function setPlatformSpecificData(map) {
     }
 }
 //# sourceMappingURL=userAgentPlatform.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/userAgent.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/userAgent.js
 /* unused harmony import specifier */ var userAgent_setPlatformSpecificData;
 /* unused harmony import specifier */ var SDK_VERSION;
 // Copyright (c) Microsoft Corporation.
@@ -48499,7 +48326,7 @@ async function getUserAgentValue(prefix) {
     return userAgentValue;
 }
 //# sourceMappingURL=userAgent.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/userAgentPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/userAgentPolicy.js
 /* unused harmony import specifier */ var userAgentPolicy_getUserAgentValue;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -48527,7 +48354,7 @@ function userAgentPolicy(options = {}) {
     };
 }
 //# sourceMappingURL=userAgentPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/random.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/random.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -48549,7 +48376,7 @@ function getRandomIntegerInclusive(min, max) {
     return offset + min;
 }
 //# sourceMappingURL=random.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/delay.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/delay.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -48570,7 +48397,7 @@ function calculateRetryDelay(retryAttempt, config) {
     return { retryAfterInMs };
 }
 //# sourceMappingURL=delay.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/helpers.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/helpers.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -48629,7 +48456,7 @@ function parseHeaderValueAsNumber(response, headerName) {
     return valueAsNum;
 }
 //# sourceMappingURL=helpers.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/retryStrategies/throttlingRetryStrategy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/retryStrategies/throttlingRetryStrategy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -48704,7 +48531,7 @@ function throttlingRetryStrategy() {
     };
 }
 //# sourceMappingURL=throttlingRetryStrategy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/retryStrategies/exponentialRetryStrategy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/retryStrategies/exponentialRetryStrategy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -48768,13 +48595,13 @@ function isSystemError(err) {
         err.code === "ENOTFOUND");
 }
 //# sourceMappingURL=exponentialRetryStrategy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/constants.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/constants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const constants_SDK_VERSION = "0.3.11";
 const DEFAULT_RETRY_POLICY_COUNT = 3;
 //# sourceMappingURL=constants.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/retryPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/retryPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -48886,7 +48713,7 @@ function retryPolicy(strategies, options = { maxRetries: DEFAULT_RETRY_POLICY_CO
     };
 }
 //# sourceMappingURL=retryPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/defaultRetryPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/defaultRetryPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -48912,7 +48739,7 @@ function defaultRetryPolicy(options = {}) {
     };
 }
 //# sourceMappingURL=defaultRetryPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/bytesEncoding.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/bytesEncoding.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -48934,7 +48761,7 @@ function stringToUint8Array(value, format) {
     return Buffer.from(value, format);
 }
 //# sourceMappingURL=bytesEncoding.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/formData.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/formData.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -48961,7 +48788,7 @@ function convertBodyToFormDataMap(body) {
     return undefined;
 }
 //# sourceMappingURL=formData.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/formDataPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/formDataPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -49051,11 +48878,11 @@ async function prepareFormData(formData, request) {
     request.multipartBody = { parts };
 }
 //# sourceMappingURL=formDataPolicy.js.map
-// EXTERNAL MODULE: ./node_modules/.pnpm/https-proxy-agent@7.0.6_supports-color@8.1.1/node_modules/https-proxy-agent/dist/index.js
-var dist = __nccwpck_require__(5831);
-// EXTERNAL MODULE: ./node_modules/.pnpm/http-proxy-agent@7.0.2_supports-color@8.1.1/node_modules/http-proxy-agent/dist/index.js
-var http_proxy_agent_dist = __nccwpck_require__(7961);
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/proxyPolicy.js
+// EXTERNAL MODULE: ./node_modules/.pnpm/https-proxy-agent@7.0.6/node_modules/https-proxy-agent/dist/index.js
+var dist = __nccwpck_require__(8310);
+// EXTERNAL MODULE: ./node_modules/.pnpm/http-proxy-agent@7.0.2/node_modules/http-proxy-agent/dist/index.js
+var http_proxy_agent_dist = __nccwpck_require__(4528);
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/proxyPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -49245,7 +49072,7 @@ function proxyPolicy(proxySettings, options) {
     };
 }
 //# sourceMappingURL=proxyPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/redirectPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/redirectPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -49313,7 +49140,7 @@ async function handleRedirect(next, response, maxRetries, allowCrossOriginRedire
     return response;
 }
 //# sourceMappingURL=redirectPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/platformPolicies.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/platformPolicies.js
 /* unused harmony import specifier */ var agentPolicy;
 /* unused harmony import specifier */ var tlsPolicy;
 /* unused harmony import specifier */ var platformPolicies_proxyPolicy;
@@ -49349,7 +49176,7 @@ function addPlatformPolicies(pipeline, options) {
     pipeline.addPolicy(platformPolicies_redirectPolicy(options.redirectOptions), { afterPhase: "Retry" });
 }
 //# sourceMappingURL=platformPolicies.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/typeGuards-node.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/typeGuards-node.js
 /* unused harmony import specifier */ var Readable;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -49371,7 +49198,7 @@ function isWebReadableStream(x) {
     return x instanceof ReadableStream;
 }
 //# sourceMappingURL=typeGuards-node.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/typeGuards.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/typeGuards.js
 /* unused harmony import specifier */ var typeGuards_isNodeReadableStream;
 /* unused harmony import specifier */ var typeGuards_isWebReadableStream;
 // Copyright (c) Microsoft Corporation.
@@ -49392,7 +49219,7 @@ function isBlob(x) {
     return x instanceof Blob;
 }
 //# sourceMappingURL=typeGuards.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/concat.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/concat.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -49462,7 +49289,7 @@ async function concat(sources) {
     };
 }
 //# sourceMappingURL=concat.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/multipartPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/multipartPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -49578,7 +49405,7 @@ function multipartPolicy() {
     };
 }
 //# sourceMappingURL=multipartPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/createPipelineFromOptions.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/createPipelineFromOptions.js
 /* unused harmony import specifier */ var createPipelineFromOptions_logPolicy;
 /* unused harmony import specifier */ var createPipelineFromOptions_createEmptyPipeline;
 /* unused harmony import specifier */ var createPipelineFromOptions_userAgentPolicy;
@@ -49614,7 +49441,7 @@ function createPipelineFromOptions(options) {
     return pipeline;
 }
 //# sourceMappingURL=createPipelineFromOptions.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/checkInsecureConnection.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/checkInsecureConnection.js
 /* unused harmony import specifier */ var checkInsecureConnection_logger;
 /* unused harmony import specifier */ var checkInsecureConnection_emitNodeWarning;
 // Copyright (c) Microsoft Corporation.
@@ -49668,7 +49495,7 @@ function ensureSecureConnection(request, options) {
     }
 }
 //# sourceMappingURL=checkInsecureConnection.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/apiKeyAuthenticationPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/apiKeyAuthenticationPolicy.js
 /* unused harmony import specifier */ var apiKeyAuthenticationPolicy_ensureSecureConnection;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -49700,7 +49527,7 @@ function apiKeyAuthenticationPolicy(options) {
     };
 }
 //# sourceMappingURL=apiKeyAuthenticationPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/basicAuthenticationPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/basicAuthenticationPolicy.js
 /* unused harmony import specifier */ var basicAuthenticationPolicy_uint8ArrayToString;
 /* unused harmony import specifier */ var basicAuthenticationPolicy_stringToUint8Array;
 /* unused harmony import specifier */ var basicAuthenticationPolicy_ensureSecureConnection;
@@ -49734,7 +49561,7 @@ function basicAuthenticationPolicy(options) {
     };
 }
 //# sourceMappingURL=basicAuthenticationPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/bearerAuthenticationPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/bearerAuthenticationPolicy.js
 /* unused harmony import specifier */ var bearerAuthenticationPolicy_ensureSecureConnection;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -49766,7 +49593,7 @@ function bearerAuthenticationPolicy(options) {
     };
 }
 //# sourceMappingURL=bearerAuthenticationPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/oauth2AuthenticationPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/auth/oauth2AuthenticationPolicy.js
 /* unused harmony import specifier */ var oauth2AuthenticationPolicy_ensureSecureConnection;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -49798,7 +49625,7 @@ function oauth2AuthenticationPolicy(options) {
     };
 }
 //# sourceMappingURL=oauth2AuthenticationPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/client/clientHelpers.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/client/clientHelpers.js
 /* unused harmony import specifier */ var clientHelpers_createDefaultHttpClient;
 /* unused harmony import specifier */ var clientHelpers_createPipelineFromOptions;
 /* unused harmony import specifier */ var apiVersionPolicy;
@@ -49851,7 +49678,7 @@ function getCachedDefaultHttpsClient() {
     return cachedHttpClient;
 }
 //# sourceMappingURL=clientHelpers.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/client/multipart.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/client/multipart.js
 /* unused harmony import specifier */ var multipart_RestError;
 /* unused harmony import specifier */ var multipart_createHttpHeaders;
 /* unused harmony import specifier */ var multipart_stringToUint8Array;
@@ -49976,7 +49803,7 @@ function buildMultipartBody(parts) {
     return { parts: parts.map(buildBodyPart) };
 }
 //# sourceMappingURL=multipart.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/client/sendRequest.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/client/sendRequest.js
 /* unused harmony import specifier */ var sendRequest_isRestError;
 /* unused harmony import specifier */ var sendRequest_RestError;
 /* unused harmony import specifier */ var sendRequest_createHttpHeaders;
@@ -50174,7 +50001,7 @@ function createParseError(response, err) {
     });
 }
 //# sourceMappingURL=sendRequest.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/client/getClient.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/client/getClient.js
 /* unused harmony import specifier */ var getClient_createDefaultPipeline;
 /* unused harmony import specifier */ var getClient_sendRequest;
 /* unused harmony import specifier */ var buildRequestUrl;
@@ -50265,7 +50092,7 @@ function buildOperation(method, url, pipeline, options, allowInsecureConnection,
     };
 }
 //# sourceMappingURL=getClient.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/client/restError.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/client/restError.js
 /* unused harmony import specifier */ var restError_RestError;
 /* unused harmony import specifier */ var restError_createHttpHeaders;
 // Copyright (c) Microsoft Corporation.
@@ -50298,7 +50125,7 @@ function statusCodeToNumber(statusCode) {
     return Number.isNaN(status) ? undefined : status;
 }
 //# sourceMappingURL=restError.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/index.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50313,7 +50140,7 @@ function statusCodeToNumber(statusCode) {
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/pipeline.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/pipeline.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50325,12 +50152,12 @@ function pipeline_createEmptyPipeline() {
     return createEmptyPipeline();
 }
 //# sourceMappingURL=pipeline.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/logger/internal.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/logger/internal.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 //# sourceMappingURL=internal.js.map
-;// ./node_modules/.pnpm/@azure+logger@1.4.0_supports-color@8.1.1/node_modules/@azure/logger/dist/esm/index.js
+;// ./node_modules/.pnpm/@azure+logger@1.4.0/node_modules/@azure/logger/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50371,13 +50198,13 @@ function esm_createClientLogger(namespace) {
     return esm_context.createClientLogger(namespace);
 }
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/log.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 const esm_log_logger = esm_createClientLogger("core-rest-pipeline");
 //# sourceMappingURL=log.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/agentPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/agentPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -50400,7 +50227,7 @@ function agentPolicy_agentPolicy(agent) {
     };
 }
 //# sourceMappingURL=agentPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/decompressResponsePolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/decompressResponsePolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -50424,7 +50251,7 @@ function decompressResponsePolicy_decompressResponsePolicy() {
     };
 }
 //# sourceMappingURL=decompressResponsePolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/exponentialRetryPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/exponentialRetryPolicy.js
 /* unused harmony import specifier */ var exponentialRetryPolicy_exponentialRetryStrategy;
 /* unused harmony import specifier */ var exponentialRetryPolicy_retryPolicy;
 /* unused harmony import specifier */ var exponentialRetryPolicy_DEFAULT_RETRY_POLICY_COUNT;
@@ -50452,7 +50279,7 @@ function exponentialRetryPolicy(options = {}) {
     });
 }
 //# sourceMappingURL=exponentialRetryPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/systemErrorRetryPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/systemErrorRetryPolicy.js
 /* unused harmony import specifier */ var systemErrorRetryPolicy_exponentialRetryStrategy;
 /* unused harmony import specifier */ var systemErrorRetryPolicy_retryPolicy;
 /* unused harmony import specifier */ var systemErrorRetryPolicy_DEFAULT_RETRY_POLICY_COUNT;
@@ -50485,7 +50312,7 @@ function systemErrorRetryPolicy(options = {}) {
     };
 }
 //# sourceMappingURL=systemErrorRetryPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/throttlingRetryPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/throttlingRetryPolicy.js
 /* unused harmony import specifier */ var throttlingRetryPolicy_throttlingRetryStrategy;
 /* unused harmony import specifier */ var throttlingRetryPolicy_retryPolicy;
 /* unused harmony import specifier */ var throttlingRetryPolicy_DEFAULT_RETRY_POLICY_COUNT;
@@ -50517,7 +50344,7 @@ function throttlingRetryPolicy(options = {}) {
     };
 }
 //# sourceMappingURL=throttlingRetryPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/tlsPolicy.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/tlsPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -50540,7 +50367,7 @@ function tlsPolicy_tlsPolicy(tlsSettings) {
     };
 }
 //# sourceMappingURL=tlsPolicy.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/policies/internal.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/policies/internal.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50558,7 +50385,7 @@ function tlsPolicy_tlsPolicy(tlsSettings) {
 
 
 //# sourceMappingURL=internal.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/logPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/logPolicy.js
 /* unused harmony import specifier */ var tspLogPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -50579,7 +50406,7 @@ function logPolicy_logPolicy(options = {}) {
     });
 }
 //# sourceMappingURL=logPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/redirectPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/redirectPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50597,7 +50424,7 @@ function redirectPolicy_redirectPolicy(options = {}) {
     return redirectPolicy(options);
 }
 //# sourceMappingURL=redirectPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgentPlatform.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgentPlatform.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50627,13 +50454,13 @@ async function userAgentPlatform_setPlatformSpecificData(map) {
     }
 }
 //# sourceMappingURL=userAgentPlatform.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/constants.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/constants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const esm_constants_SDK_VERSION = "1.22.3";
 const constants_DEFAULT_RETRY_POLICY_COUNT = 3;
 //# sourceMappingURL=constants.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgent.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgent.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50664,7 +50491,7 @@ async function userAgent_getUserAgentValue(prefix) {
     return userAgentValue;
 }
 //# sourceMappingURL=userAgent.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/userAgentPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/userAgentPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50693,7 +50520,7 @@ function userAgentPolicy_userAgentPolicy(options = {}) {
 //# sourceMappingURL=userAgentPolicy.js.map
 ;// external "node:crypto"
 
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/sha256.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/sha256.js
 /* unused harmony import specifier */ var createHmac;
 /* unused harmony import specifier */ var createHash;
 // Copyright (c) Microsoft Corporation.
@@ -50718,7 +50545,7 @@ async function computeSha256Hash(content, encoding) {
     return createHash("sha256").update(content).digest(encoding);
 }
 //# sourceMappingURL=sha256.js.map
-;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11_supports-color@8.1.1/node_modules/@typespec/ts-http-runtime/dist/esm/util/internal.js
+;// ./node_modules/.pnpm/@typespec+ts-http-runtime@0.3.11/node_modules/@typespec/ts-http-runtime/dist/esm/util/internal.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50775,7 +50602,7 @@ class AbortError_AbortError extends Error {
 // Licensed under the MIT License.
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+core-util@1.14.0_supports-color@8.1.1/node_modules/@azure/core-util/dist/esm/createAbortablePromise.js
+;// ./node_modules/.pnpm/@azure+core-util@1.14.0/node_modules/@azure/core-util/dist/esm/createAbortablePromise.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50818,7 +50645,7 @@ function createAbortablePromise(buildPromise, options) {
     });
 }
 //# sourceMappingURL=createAbortablePromise.js.map
-;// ./node_modules/.pnpm/@azure+core-util@1.14.0_supports-color@8.1.1/node_modules/@azure/core-util/dist/esm/delay.js
+;// ./node_modules/.pnpm/@azure+core-util@1.14.0/node_modules/@azure/core-util/dist/esm/delay.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50841,7 +50668,7 @@ function delay_delay(timeInMs, options) {
     });
 }
 //# sourceMappingURL=delay.js.map
-;// ./node_modules/.pnpm/@azure+core-util@1.14.0_supports-color@8.1.1/node_modules/@azure/core-util/dist/esm/error.js
+;// ./node_modules/.pnpm/@azure+core-util@1.14.0/node_modules/@azure/core-util/dist/esm/error.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -50872,7 +50699,7 @@ function getErrorMessage(e) {
     }
 }
 //# sourceMappingURL=error.js.map
-;// ./node_modules/.pnpm/@azure+core-util@1.14.0_supports-color@8.1.1/node_modules/@azure/core-util/dist/esm/index.js
+;// ./node_modules/.pnpm/@azure+core-util@1.14.0/node_modules/@azure/core-util/dist/esm/index.js
 /* unused harmony import specifier */ var tspRuntime;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -51005,7 +50832,7 @@ function esm_stringToUint8Array(value, format) {
     return stringToUint8Array(value, format);
 }
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/file.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/util/file.js
 /* unused harmony import specifier */ var file_isNodeLike;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -51136,7 +50963,7 @@ function toArrayBuffer(source) {
     return source.map((x) => x);
 }
 //# sourceMappingURL=file.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/multipartPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/multipartPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51165,7 +50992,7 @@ function multipartPolicy_multipartPolicy() {
     };
 }
 //# sourceMappingURL=multipartPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/decompressResponsePolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/decompressResponsePolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51181,7 +51008,7 @@ function policies_decompressResponsePolicy_decompressResponsePolicy() {
     return decompressResponsePolicy_decompressResponsePolicy();
 }
 //# sourceMappingURL=decompressResponsePolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/defaultRetryPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/defaultRetryPolicy.js
 /* unused harmony import specifier */ var tspDefaultRetryPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -51200,7 +51027,7 @@ function defaultRetryPolicy_defaultRetryPolicy(options = {}) {
     return defaultRetryPolicy(options);
 }
 //# sourceMappingURL=defaultRetryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/formDataPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/formDataPolicy.js
 /* unused harmony import specifier */ var tspFormDataPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -51216,7 +51043,7 @@ function formDataPolicy_formDataPolicy() {
     return formDataPolicy();
 }
 //# sourceMappingURL=formDataPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/proxyPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/proxyPolicy.js
 /* unused harmony import specifier */ var tspProxyPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -51246,7 +51073,7 @@ function proxyPolicy_proxyPolicy(proxySettings, options) {
     return proxyPolicy(proxySettings, options);
 }
 //# sourceMappingURL=proxyPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/setClientRequestIdPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/setClientRequestIdPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -51271,7 +51098,7 @@ function setClientRequestIdPolicy(requestIdHeaderName = "x-ms-client-request-id"
     };
 }
 //# sourceMappingURL=setClientRequestIdPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/agentPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/agentPolicy.js
 /* unused harmony import specifier */ var tspAgentPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -51287,7 +51114,7 @@ function policies_agentPolicy_agentPolicy(agent) {
     return agentPolicy_agentPolicy(agent);
 }
 //# sourceMappingURL=agentPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tlsPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tlsPolicy.js
 /* unused harmony import specifier */ var tspTlsPolicyName;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -51515,7 +51342,7 @@ function createTracingClient(options) {
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/restError.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/restError.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51532,7 +51359,7 @@ function restError_isRestError(e) {
     return isRestError(e);
 }
 //# sourceMappingURL=restError.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tracingPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tracingPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51664,7 +51491,7 @@ function tryProcessResponse(span, response) {
     }
 }
 //# sourceMappingURL=tracingPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/wrapAbortSignal.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/util/wrapAbortSignal.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -51696,7 +51523,7 @@ function wrapAbortSignalLike(abortSignalLike) {
     return { abortSignal: controller.signal, cleanup };
 }
 //# sourceMappingURL=wrapAbortSignal.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/wrapAbortSignalLikePolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/wrapAbortSignalLikePolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51726,7 +51553,7 @@ function wrapAbortSignalLikePolicy() {
     };
 }
 //# sourceMappingURL=wrapAbortSignalLikePolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/createPipelineFromOptions.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/createPipelineFromOptions.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51781,7 +51608,7 @@ function createPipelineFromOptions_createPipelineFromOptions(options) {
     return pipeline;
 }
 //# sourceMappingURL=createPipelineFromOptions.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/defaultHttpClient.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/defaultHttpClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51809,7 +51636,7 @@ function defaultHttpClient_createDefaultHttpClient() {
     };
 }
 //# sourceMappingURL=defaultHttpClient.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/httpHeaders.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/httpHeaders.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51821,7 +51648,7 @@ function httpHeaders_createHttpHeaders(rawHeaders) {
     return createHttpHeaders(rawHeaders);
 }
 //# sourceMappingURL=httpHeaders.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/pipelineRequest.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/pipelineRequest.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -51837,7 +51664,7 @@ function pipelineRequest_createPipelineRequest(options) {
     return createPipelineRequest(options);
 }
 //# sourceMappingURL=pipelineRequest.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/exponentialRetryPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/exponentialRetryPolicy.js
 /* unused harmony import specifier */ var tspExponentialRetryPolicyName;
 /* unused harmony import specifier */ var tspExponentialRetryPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -51855,7 +51682,7 @@ function exponentialRetryPolicy_exponentialRetryPolicy(options = {}) {
     return tspExponentialRetryPolicy(options);
 }
 //# sourceMappingURL=exponentialRetryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/systemErrorRetryPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/systemErrorRetryPolicy.js
 /* unused harmony import specifier */ var tspSystemErrorRetryPolicyName;
 /* unused harmony import specifier */ var tspSystemErrorRetryPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -51875,7 +51702,7 @@ function systemErrorRetryPolicy_systemErrorRetryPolicy(options = {}) {
     return tspSystemErrorRetryPolicy(options);
 }
 //# sourceMappingURL=systemErrorRetryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/throttlingRetryPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/throttlingRetryPolicy.js
 /* unused harmony import specifier */ var tspThrottlingRetryPolicyName;
 /* unused harmony import specifier */ var tspThrottlingRetryPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -51899,7 +51726,7 @@ function throttlingRetryPolicy_throttlingRetryPolicy(options = {}) {
     return tspThrottlingRetryPolicy(options);
 }
 //# sourceMappingURL=throttlingRetryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/retryPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/retryPolicy.js
 /* unused harmony import specifier */ var retryPolicy_DEFAULT_RETRY_POLICY_COUNT;
 /* unused harmony import specifier */ var tspRetryPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -51921,7 +51748,7 @@ function retryPolicy_retryPolicy(strategies, options = { maxRetries: retryPolicy
     });
 }
 //# sourceMappingURL=retryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/tokenCycler.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/util/tokenCycler.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -52085,7 +51912,7 @@ function createTokenCycler(credential, tokenCyclerOptions) {
     };
 }
 //# sourceMappingURL=tokenCycler.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/bearerTokenAuthenticationPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/bearerTokenAuthenticationPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -52321,7 +52148,7 @@ function getCaeChallengeClaims(challenges) {
     return parsedChallenges.find((x) => x.scheme === "Bearer" && x.params.claims && x.params.error === "insufficient_claims")?.params.claims;
 }
 //# sourceMappingURL=bearerTokenAuthenticationPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/auxiliaryAuthenticationHeaderPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/policies/auxiliaryAuthenticationHeaderPolicy.js
 /* unused harmony import specifier */ var auxiliaryAuthenticationHeaderPolicy_createTokenCycler;
 /* unused harmony import specifier */ var coreLogger;
 // Copyright (c) Microsoft Corporation.
@@ -52386,7 +52213,7 @@ function auxiliaryAuthenticationHeaderPolicy(options) {
     };
 }
 //# sourceMappingURL=auxiliaryAuthenticationHeaderPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/index.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-rest-pipeline/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -52416,7 +52243,7 @@ function auxiliaryAuthenticationHeaderPolicy(options) {
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+core-auth@1.11.0_supports-color@8.1.1/node_modules/@azure/core-auth/dist/esm/keyCredential.js
+;// ./node_modules/.pnpm/@azure+core-auth@1.11.0/node_modules/@azure/core-auth/dist/esm/keyCredential.js
 /* unused harmony import specifier */ var isObjectWithProperties;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -52430,7 +52257,7 @@ function isKeyCredential(credential) {
     return isObjectWithProperties(credential, ["key"]) && typeof credential.key === "string";
 }
 //# sourceMappingURL=keyCredential.js.map
-;// ./node_modules/.pnpm/@azure+core-auth@1.11.0_supports-color@8.1.1/node_modules/@azure/core-auth/dist/esm/azureNamedKeyCredential.js
+;// ./node_modules/.pnpm/@azure+core-auth@1.11.0/node_modules/@azure/core-auth/dist/esm/azureNamedKeyCredential.js
 /* unused harmony import specifier */ var azureNamedKeyCredential_isObjectWithProperties;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -52496,7 +52323,7 @@ function isNamedKeyCredential(credential) {
         typeof credential.name === "string");
 }
 //# sourceMappingURL=azureNamedKeyCredential.js.map
-;// ./node_modules/.pnpm/@azure+core-auth@1.11.0_supports-color@8.1.1/node_modules/@azure/core-auth/dist/esm/azureSASCredential.js
+;// ./node_modules/.pnpm/@azure+core-auth@1.11.0/node_modules/@azure/core-auth/dist/esm/azureSASCredential.js
 /* unused harmony import specifier */ var azureSASCredential_isObjectWithProperties;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -52549,7 +52376,7 @@ function isSASCredential(credential) {
     return (azureSASCredential_isObjectWithProperties(credential, ["signature"]) && typeof credential.signature === "string");
 }
 //# sourceMappingURL=azureSASCredential.js.map
-;// ./node_modules/.pnpm/@azure+core-auth@1.11.0_supports-color@8.1.1/node_modules/@azure/core-auth/dist/esm/tokenCredential.js
+;// ./node_modules/.pnpm/@azure+core-auth@1.11.0/node_modules/@azure/core-auth/dist/esm/tokenCredential.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -52569,14 +52396,14 @@ function isTokenCredential(credential) {
         (castCredential.signRequest === undefined || castCredential.getToken.length > 0));
 }
 //# sourceMappingURL=tokenCredential.js.map
-;// ./node_modules/.pnpm/@azure+core-auth@1.11.0_supports-color@8.1.1/node_modules/@azure/core-auth/dist/esm/index.js
+;// ./node_modules/.pnpm/@azure+core-auth@1.11.0/node_modules/@azure/core-auth/dist/esm/index.js
 
 
 
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__@azure+co_ae39b15c8624246ee77cf9d7444571de/node_modules/@azure/core-http-compat/dist/esm/policies/disableKeepAlivePolicy.js
+;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-http-compat/dist/esm/policies/disableKeepAlivePolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const disableKeepAlivePolicyName = "DisableKeepAlivePolicy";
@@ -52596,7 +52423,7 @@ function pipelineContainsDisableKeepAlivePolicy(pipeline) {
     return pipeline.getOrderedPolicies().some((policy) => policy.name === disableKeepAlivePolicyName);
 }
 //# sourceMappingURL=disableKeepAlivePolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/base64.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/base64.js
 /* unused harmony import specifier */ var base64_uint8ArrayToString;
 /* unused harmony import specifier */ var base64_stringToUint8Array;
 // Copyright (c) Microsoft Corporation.
@@ -52635,7 +52462,7 @@ function decodeStringToString(value) {
     return base64_uint8ArrayToString(base64_stringToUint8Array(value, "base64"), "utf-8");
 }
 //# sourceMappingURL=base64.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/interfaces.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/interfaces.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -52647,7 +52474,7 @@ const XML_ATTRKEY = "$";
  */
 const XML_CHARKEY = "_";
 //# sourceMappingURL=interfaces.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/utils.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/utils.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -52776,7 +52603,7 @@ function flattenResponse(fullResponse, responseSpec) {
     });
 }
 //# sourceMappingURL=utils.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/serializer.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/serializer.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -53734,9 +53561,9 @@ const MapperTypeNames = {
     UnixTime: "UnixTime",
 };
 //# sourceMappingURL=serializer.js.map
-// EXTERNAL MODULE: ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/commonjs/state-cjs.js
-var commonjs_state_cjs = __nccwpck_require__(3375);
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/state.js
+// EXTERNAL MODULE: ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/commonjs/state-cjs.js
+var commonjs_state_cjs = __nccwpck_require__(974);
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/state.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 // @ts-expect-error The recommended approach to sharing module state between ESM and CJS.
@@ -53747,7 +53574,7 @@ var commonjs_state_cjs = __nccwpck_require__(3375);
  */
 const state_state = commonjs_state_cjs/* state */.w;
 //# sourceMappingURL=state.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/operationHelpers.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/operationHelpers.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -53846,7 +53673,7 @@ function getOperationRequestInfo(request) {
     return info;
 }
 //# sourceMappingURL=operationHelpers.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/deserializationPolicy.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/deserializationPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -54077,7 +53904,7 @@ async function parse(jsonContentTypes, xmlContentTypes, operationResponse, opts,
     return operationResponse;
 }
 //# sourceMappingURL=deserializationPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/interfaceHelpers.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/interfaceHelpers.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -54116,7 +53943,7 @@ function getPathStringFromParameter(parameter) {
     return result;
 }
 //# sourceMappingURL=interfaceHelpers.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/serializationPolicy.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/serializationPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -54268,7 +54095,7 @@ function prepareXMLRootList(obj, elementName, xmlNamespaceKey, xmlNamespace) {
     return result;
 }
 //# sourceMappingURL=serializationPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/pipeline.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/pipeline.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -54295,7 +54122,7 @@ function createClientPipeline(options = {}) {
     return pipeline;
 }
 //# sourceMappingURL=pipeline.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/httpClientCache.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/httpClientCache.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -54307,7 +54134,7 @@ function getCachedDefaultHttpClient() {
     return httpClientCache_cachedHttpClient;
 }
 //# sourceMappingURL=httpClientCache.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/urlHelpers.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/urlHelpers.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -54542,13 +54369,13 @@ function appendQueryParams(url, queryParams, sequenceParams, noOverwrite = false
     return parsedUrl.toString();
 }
 //# sourceMappingURL=urlHelpers.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/log.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 const dist_esm_log_logger = esm_createClientLogger("core-client");
 //# sourceMappingURL=log.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/serviceClient.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/serviceClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -54721,7 +54548,7 @@ function getCredentialScopes(options) {
     return undefined;
 }
 //# sourceMappingURL=serviceClient.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/authorizeRequestOnClaimChallenge.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/authorizeRequestOnClaimChallenge.js
 /* unused harmony import specifier */ var coreClientLogger;
 /* unused harmony import specifier */ var authorizeRequestOnClaimChallenge_decodeStringToString;
 // Copyright (c) Microsoft Corporation.
@@ -54796,7 +54623,7 @@ async function authorizeRequestOnClaimChallenge(onChallengeOptions) {
     return true;
 }
 //# sourceMappingURL=authorizeRequestOnClaimChallenge.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/authorizeRequestOnTenantChallenge.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/authorizeRequestOnTenantChallenge.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -54912,7 +54739,7 @@ function requestToOptions(request) {
     };
 }
 //# sourceMappingURL=authorizeRequestOnTenantChallenge.js.map
-;// ./node_modules/.pnpm/@azure+core-client@1.11.2_supports-color@8.1.1/node_modules/@azure/core-client/dist/esm/index.js
+;// ./node_modules/.pnpm/@azure+core-client@1.11.2/node_modules/@azure/core-client/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -54924,7 +54751,7 @@ function requestToOptions(request) {
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__@azure+co_ae39b15c8624246ee77cf9d7444571de/node_modules/@azure/core-http-compat/dist/esm/util.js
+;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-http-compat/dist/esm/util.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -55187,7 +55014,7 @@ class HttpHeaders {
     }
 }
 //# sourceMappingURL=util.js.map
-;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__@azure+co_ae39b15c8624246ee77cf9d7444571de/node_modules/@azure/core-http-compat/dist/esm/response.js
+;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-http-compat/dist/esm/response.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -55255,7 +55082,7 @@ function response_toPipelineResponse(compatResponse) {
     }
 }
 //# sourceMappingURL=response.js.map
-;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__@azure+co_ae39b15c8624246ee77cf9d7444571de/node_modules/@azure/core-http-compat/dist/esm/extendedClient.js
+;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-http-compat/dist/esm/extendedClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -55308,7 +55135,7 @@ class ExtendedServiceClient extends ServiceClient {
     }
 }
 //# sourceMappingURL=extendedClient.js.map
-;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__@azure+co_ae39b15c8624246ee77cf9d7444571de/node_modules/@azure/core-http-compat/dist/esm/policies/requestPolicyFactoryPolicy.js
+;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-http-compat/dist/esm/policies/requestPolicyFactoryPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -55360,7 +55187,7 @@ function createRequestPolicyFactoryPolicy(factories) {
     };
 }
 //# sourceMappingURL=requestPolicyFactoryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__@azure+co_ae39b15c8624246ee77cf9d7444571de/node_modules/@azure/core-http-compat/dist/esm/httpClientAdapter.js
+;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-http-compat/dist/esm/httpClientAdapter.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -55379,7 +55206,7 @@ function convertHttpClient(requestPolicyClient) {
     };
 }
 //# sourceMappingURL=httpClientAdapter.js.map
-;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__@azure+co_ae39b15c8624246ee77cf9d7444571de/node_modules/@azure/core-http-compat/dist/esm/index.js
+;// ./node_modules/.pnpm/@azure+core-http-compat@2.5.0_@azure+core-client@1.11.2_@azure+core-rest-pipeline@1.23.0/node_modules/@azure/core-http-compat/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -63820,7 +63647,7 @@ async function parseXML(str, opts = {}) {
     return parsedXml;
 }
 //# sourceMappingURL=xml.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/log.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -63829,7 +63656,7 @@ async function parseXML(str, opts = {}) {
  */
 const storage_blob_dist_esm_log_logger = esm_createClientLogger("storage-blob");
 //# sourceMappingURL=log.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/BuffersStream.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/BuffersStream.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -63929,7 +63756,7 @@ class BuffersStream extends __WEBPACK_EXTERNAL_MODULE_node_stream_62980834_Reada
 //# sourceMappingURL=BuffersStream.js.map
 ;// external "node:buffer"
 
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/PooledBuffer.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/PooledBuffer.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -64025,7 +63852,7 @@ class PooledBuffer {
     }
 }
 //# sourceMappingURL=PooledBuffer.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/BufferScheduler.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/BufferScheduler.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -64304,7 +64131,7 @@ class BufferScheduler {
     }
 }
 //# sourceMappingURL=BufferScheduler.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/crc64.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/crc64.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -67112,7 +66939,7 @@ Crc64Hash.prototype['OnFinal'] = Crc64Hash.prototype.OnFinal = /** @suppress {un
 /* harmony default export */ const crc64 = (NativeCRC64);
 // ESM-EXPORT-END
 
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/StorageCRC64Calculator.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/StorageCRC64Calculator.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 // @ts-expect-error the crc64 js file is auto generated
@@ -67169,7 +66996,7 @@ class StorageCRC64Calculator {
     }
 }
 //# sourceMappingURL=StorageCRC64Calculator.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/streamHelpers.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/streamHelpers.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -67181,7 +67008,7 @@ function signalStreamEnd(pushData) {
     pushData(null);
 }
 //# sourceMappingURL=streamHelpers.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/StructuredMessageEncoding.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/StructuredMessageEncoding.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -67322,7 +67149,7 @@ class StructuredMessageEncoding {
     }
 }
 //# sourceMappingURL=StructuredMessageEncoding.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/StructuredMessageEncodingStream.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/StructuredMessageEncodingStream.js
 /* unused harmony import specifier */ var Stream;
 /* unused harmony import specifier */ var StructuredMessageEncodingStream_Readable;
 /* unused harmony import specifier */ var StructuredMessageEncodingStream_StructuredMessageEncoding;
@@ -67506,7 +67333,7 @@ class StructuredMessageEncodingStream extends __WEBPACK_EXTERNAL_MODULE_node_str
     }
 }
 //# sourceMappingURL=StructuredMessageEncodingStream.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/StructuredMessageDecoding.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/StructuredMessageDecoding.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -67689,7 +67516,7 @@ class StructuredMessageDecoding {
     }
 }
 //# sourceMappingURL=StructuredMessageDecoding.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/StructuredMessageDecodingStream.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/StructuredMessageDecodingStream.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -67769,7 +67596,7 @@ class StructuredMessageDecodingStream extends __WEBPACK_EXTERNAL_MODULE_node_str
     }
 }
 //# sourceMappingURL=StructuredMessageDecodingStream.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/pipeline.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/pipeline.js
 /* unused harmony import specifier */ var tspCreateEmptyPipeline;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -67782,13 +67609,13 @@ function esm_pipeline_createEmptyPipeline() {
     return tspCreateEmptyPipeline();
 }
 //# sourceMappingURL=pipeline.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/log.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 const core_rest_pipeline_dist_esm_log_logger = esm_createClientLogger("core-rest-pipeline");
 //# sourceMappingURL=log.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/logPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/logPolicy.js
 /* unused harmony import specifier */ var logPolicy_coreLogger;
 /* unused harmony import specifier */ var logPolicy_tspLogPolicyName;
 /* unused harmony import specifier */ var tspLogPolicy;
@@ -67811,7 +67638,7 @@ function policies_logPolicy_logPolicy(options = {}) {
     });
 }
 //# sourceMappingURL=logPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/redirectPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/redirectPolicy.js
 /* unused harmony import specifier */ var tspRedirectPolicyName;
 /* unused harmony import specifier */ var tspRedirectPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -67831,7 +67658,7 @@ function policies_redirectPolicy_redirectPolicy(options = {}) {
     return tspRedirectPolicy(options);
 }
 //# sourceMappingURL=redirectPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgentPlatform.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgentPlatform.js
 /* unused harmony import specifier */ var util_userAgentPlatform_os;
 /* unused harmony import specifier */ var util_userAgentPlatform_process;
 // Copyright (c) Microsoft Corporation.
@@ -67862,7 +67689,7 @@ async function util_userAgentPlatform_setPlatformSpecificData(map) {
     }
 }
 //# sourceMappingURL=userAgentPlatform.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgent.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/userAgent.js
 /* unused harmony import specifier */ var util_userAgent_setPlatformSpecificData;
 /* unused harmony import specifier */ var userAgent_SDK_VERSION;
 // Copyright (c) Microsoft Corporation.
@@ -67895,7 +67722,7 @@ async function util_userAgent_getUserAgentValue(prefix) {
     return userAgentValue;
 }
 //# sourceMappingURL=userAgent.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/userAgentPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/userAgentPolicy.js
 /* unused harmony import specifier */ var policies_userAgentPolicy_getUserAgentValue;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -67923,7 +67750,7 @@ function policies_userAgentPolicy_userAgentPolicy(options = {}) {
     };
 }
 //# sourceMappingURL=userAgentPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/createFile.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/createFile.js
 /* unused harmony import specifier */ var createRawFile;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -67944,7 +67771,7 @@ function createFile_createFile(content, name, options = {}) {
     return createRawFile(content, name, options);
 }
 //# sourceMappingURL=createFile.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/file.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/file.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 function util_file_isNodeReadableStream(x) {
@@ -68070,7 +67897,7 @@ function file_toArrayBuffer(source) {
     return source.map((x) => x);
 }
 //# sourceMappingURL=file.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/multipartPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/multipartPolicy.js
 /* unused harmony import specifier */ var tspMultipartPolicyName;
 /* unused harmony import specifier */ var tspMultipartPolicy;
 /* unused harmony import specifier */ var multipartPolicy_hasRawContent;
@@ -68103,7 +67930,7 @@ function policies_multipartPolicy_multipartPolicy() {
     };
 }
 //# sourceMappingURL=multipartPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/decompressResponsePolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/decompressResponsePolicy.js
 /* unused harmony import specifier */ var tspDecompressResponsePolicyName;
 /* unused harmony import specifier */ var tspDecompressResponsePolicy;
 // Copyright (c) Microsoft Corporation.
@@ -68121,7 +67948,7 @@ function esm_policies_decompressResponsePolicy_decompressResponsePolicy() {
     return tspDecompressResponsePolicy();
 }
 //# sourceMappingURL=decompressResponsePolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/defaultRetryPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/defaultRetryPolicy.js
 /* unused harmony import specifier */ var defaultRetryPolicy_tspDefaultRetryPolicyName;
 /* unused harmony import specifier */ var tspDefaultRetryPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -68141,7 +67968,7 @@ function policies_defaultRetryPolicy_defaultRetryPolicy(options = {}) {
     return tspDefaultRetryPolicy(options);
 }
 //# sourceMappingURL=defaultRetryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/formDataPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/formDataPolicy.js
 /* unused harmony import specifier */ var formDataPolicy_tspFormDataPolicyName;
 /* unused harmony import specifier */ var tspFormDataPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -68158,7 +67985,7 @@ function policies_formDataPolicy_formDataPolicy() {
     return tspFormDataPolicy();
 }
 //# sourceMappingURL=formDataPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/proxyPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/proxyPolicy.js
 /* unused harmony import specifier */ var proxyPolicy_tspProxyPolicyName;
 /* unused harmony import specifier */ var tspGetDefaultProxySettings;
 /* unused harmony import specifier */ var tspProxyPolicy;
@@ -68190,7 +68017,7 @@ function policies_proxyPolicy_proxyPolicy(proxySettings, options) {
     return tspProxyPolicy(proxySettings, options);
 }
 //# sourceMappingURL=proxyPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/agentPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/agentPolicy.js
 /* unused harmony import specifier */ var agentPolicy_tspAgentPolicyName;
 /* unused harmony import specifier */ var tspAgentPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -68207,7 +68034,7 @@ function esm_policies_agentPolicy_agentPolicy(agent) {
     return tspAgentPolicy(agent);
 }
 //# sourceMappingURL=agentPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tlsPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tlsPolicy.js
 /* unused harmony import specifier */ var tlsPolicy_tspTlsPolicyName;
 /* unused harmony import specifier */ var tspTlsPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -68224,7 +68051,7 @@ function esm_policies_tlsPolicy_tlsPolicy(tlsSettings) {
     return tspTlsPolicy(tlsSettings);
 }
 //# sourceMappingURL=tlsPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/restError.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/restError.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -68241,7 +68068,7 @@ function esm_restError_isRestError(e) {
     return isRestError(e);
 }
 //# sourceMappingURL=restError.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tracingPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/tracingPolicy.js
 /* unused harmony import specifier */ var tracingPolicy_createTracingClient;
 /* unused harmony import specifier */ var tracingPolicy_SDK_VERSION;
 /* unused harmony import specifier */ var tracingPolicy_getUserAgentValue;
@@ -68381,7 +68208,7 @@ function tracingPolicy_tryProcessResponse(span, response) {
     }
 }
 //# sourceMappingURL=tracingPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/cleanupOnCompletion.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/cleanupOnCompletion.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -68444,7 +68271,7 @@ function cleanupOnRequestResponseCompletion(response, cleanup) {
     cleanupIfComplete();
 }
 //# sourceMappingURL=cleanupOnCompletion.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/wrapAbortSignalLikePolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/wrapAbortSignalLikePolicy.js
 /* unused harmony import specifier */ var wrapAbortSignalLikePolicy_wrapAbortSignalLike;
 /* unused harmony import specifier */ var wrapAbortSignalLikePolicy_cleanupOnRequestResponseCompletion;
 // Copyright (c) Microsoft Corporation.
@@ -68483,7 +68310,7 @@ function wrapAbortSignalLikePolicy_wrapAbortSignalLikePolicy() {
     };
 }
 //# sourceMappingURL=wrapAbortSignalLikePolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/createPipelineFromOptions.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/createPipelineFromOptions.js
 /* unused harmony import specifier */ var esm_createPipelineFromOptions_logPolicy;
 /* unused harmony import specifier */ var esm_createPipelineFromOptions_createEmptyPipeline;
 /* unused harmony import specifier */ var createPipelineFromOptions_redirectPolicy;
@@ -68554,7 +68381,7 @@ function esm_createPipelineFromOptions_createPipelineFromOptions(options) {
     return pipeline;
 }
 //# sourceMappingURL=createPipelineFromOptions.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/wrapAbortSignal.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/wrapAbortSignal.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -68588,7 +68415,7 @@ function wrapAbortSignal_wrapAbortSignalLike(abortSignalLike) {
     return { abortSignal: controller.signal, cleanup };
 }
 //# sourceMappingURL=wrapAbortSignal.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/defaultHttpClient.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/defaultHttpClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -68623,7 +68450,7 @@ function esm_defaultHttpClient_createDefaultHttpClient() {
     };
 }
 //# sourceMappingURL=defaultHttpClient.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/httpHeaders.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/httpHeaders.js
 /* unused harmony import specifier */ var tspCreateHttpHeaders;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -68636,7 +68463,7 @@ function esm_httpHeaders_createHttpHeaders(rawHeaders) {
     return tspCreateHttpHeaders(rawHeaders);
 }
 //# sourceMappingURL=httpHeaders.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/pipelineRequest.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/pipelineRequest.js
 /* unused harmony import specifier */ var tspCreatePipelineRequest;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -68653,7 +68480,7 @@ function esm_pipelineRequest_createPipelineRequest(options) {
     return tspCreatePipelineRequest(options);
 }
 //# sourceMappingURL=pipelineRequest.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/exponentialRetryPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/exponentialRetryPolicy.js
 /* unused harmony import specifier */ var exponentialRetryPolicy_tspExponentialRetryPolicyName;
 /* unused harmony import specifier */ var exponentialRetryPolicy_tspExponentialRetryPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -68671,7 +68498,7 @@ function policies_exponentialRetryPolicy_exponentialRetryPolicy(options = {}) {
     return exponentialRetryPolicy_tspExponentialRetryPolicy(options);
 }
 //# sourceMappingURL=exponentialRetryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/systemErrorRetryPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/systemErrorRetryPolicy.js
 /* unused harmony import specifier */ var systemErrorRetryPolicy_tspSystemErrorRetryPolicyName;
 /* unused harmony import specifier */ var systemErrorRetryPolicy_tspSystemErrorRetryPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -68691,7 +68518,7 @@ function policies_systemErrorRetryPolicy_systemErrorRetryPolicy(options = {}) {
     return systemErrorRetryPolicy_tspSystemErrorRetryPolicy(options);
 }
 //# sourceMappingURL=systemErrorRetryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/throttlingRetryPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/throttlingRetryPolicy.js
 /* unused harmony import specifier */ var throttlingRetryPolicy_tspThrottlingRetryPolicyName;
 /* unused harmony import specifier */ var throttlingRetryPolicy_tspThrottlingRetryPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -68715,7 +68542,7 @@ function policies_throttlingRetryPolicy_throttlingRetryPolicy(options = {}) {
     return throttlingRetryPolicy_tspThrottlingRetryPolicy(options);
 }
 //# sourceMappingURL=throttlingRetryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/retryPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/retryPolicy.js
 /* unused harmony import specifier */ var policies_retryPolicy_DEFAULT_RETRY_POLICY_COUNT;
 /* unused harmony import specifier */ var retryPolicy_tspRetryPolicy;
 // Copyright (c) Microsoft Corporation.
@@ -68737,7 +68564,7 @@ function policies_retryPolicy_retryPolicy(strategies, options = { maxRetries: po
     });
 }
 //# sourceMappingURL=retryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/tokenCycler.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/util/tokenCycler.js
 /* unused harmony import specifier */ var tokenCycler_delay;
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -68905,7 +68732,7 @@ function tokenCycler_createTokenCycler(credential, tokenCyclerOptions) {
     };
 }
 //# sourceMappingURL=tokenCycler.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/bearerTokenAuthenticationPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/bearerTokenAuthenticationPolicy.js
 /* unused harmony import specifier */ var bearerTokenAuthenticationPolicy_createTokenCycler;
 /* unused harmony import specifier */ var bearerTokenAuthenticationPolicy_coreLogger;
 /* unused harmony import specifier */ var bearerTokenAuthenticationPolicy_isRestError;
@@ -69149,7 +68976,7 @@ function bearerTokenAuthenticationPolicy_getCaeChallengeClaims(challenges) {
     return parsedChallenges.find((x) => x.scheme === "Bearer" && x.params.claims && x.params.error === "insufficient_claims")?.params.claims;
 }
 //# sourceMappingURL=bearerTokenAuthenticationPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/auxiliaryAuthenticationHeaderPolicy.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/policies/auxiliaryAuthenticationHeaderPolicy.js
 /* unused harmony import specifier */ var policies_auxiliaryAuthenticationHeaderPolicy_createTokenCycler;
 /* unused harmony import specifier */ var auxiliaryAuthenticationHeaderPolicy_coreLogger;
 // Copyright (c) Microsoft Corporation.
@@ -69214,7 +69041,7 @@ function auxiliaryAuthenticationHeaderPolicy_auxiliaryAuthenticationHeaderPolicy
     };
 }
 //# sourceMappingURL=auxiliaryAuthenticationHeaderPolicy.js.map
-;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1_supports-color@8.1.1/node_modules/@azure/core-rest-pipeline/dist/esm/index.js
+;// ./node_modules/.pnpm/@azure+core-rest-pipeline@1.25.1/node_modules/@azure/core-rest-pipeline/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -69244,7 +69071,7 @@ function auxiliaryAuthenticationHeaderPolicy_auxiliaryAuthenticationHeaderPolicy
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/cache.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/cache.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -69256,7 +69083,7 @@ function cache_getCachedDefaultHttpClient() {
     return _defaultHttpClient;
 }
 //# sourceMappingURL=cache.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/RequestPolicy.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/RequestPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -69299,7 +69126,7 @@ class BaseRequestPolicy {
     }
 }
 //# sourceMappingURL=RequestPolicy.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/StorageBrowserPolicy.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/StorageBrowserPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -69337,7 +69164,7 @@ class StorageBrowserPolicy extends BaseRequestPolicy {
     }
 }
 //# sourceMappingURL=StorageBrowserPolicy.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/StorageBrowserPolicyFactory.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/StorageBrowserPolicyFactory.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -69357,7 +69184,7 @@ class StorageBrowserPolicyFactory {
     }
 }
 //# sourceMappingURL=StorageBrowserPolicyFactory.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/CredentialPolicy.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/CredentialPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -69387,7 +69214,7 @@ class CredentialPolicy extends BaseRequestPolicy {
     }
 }
 //# sourceMappingURL=CredentialPolicy.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/AnonymousCredentialPolicy.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/AnonymousCredentialPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -69408,7 +69235,7 @@ class AnonymousCredentialPolicy extends CredentialPolicy {
     }
 }
 //# sourceMappingURL=AnonymousCredentialPolicy.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/credentials/Credential.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/credentials/Credential.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -69427,7 +69254,7 @@ class Credential {
     }
 }
 //# sourceMappingURL=Credential.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/credentials/AnonymousCredential.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/credentials/AnonymousCredential.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -69450,7 +69277,7 @@ class AnonymousCredential extends Credential {
     }
 }
 //# sourceMappingURL=AnonymousCredential.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/utils/constants.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/utils/constants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const utils_constants_SDK_VERSION = "12.5.0";
@@ -69515,7 +69342,7 @@ const PathStylePorts = (/* unused pure expression or super */ null && ([
     "11104",
 ]));
 //# sourceMappingURL=constants.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/utils/utils.common.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/utils/utils.common.js
 /* unused harmony import specifier */ var utils_common_createHttpHeaders;
 /* unused harmony import specifier */ var utils_common_stringToUint8Array;
 /* unused harmony import specifier */ var utils_common_uint8ArrayToString;
@@ -70051,7 +69878,7 @@ function assertResponse(response) {
     throw new TypeError(`Unexpected response object ${response}`);
 }
 //# sourceMappingURL=utils.common.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/utils/SharedKeyComparator.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/utils/SharedKeyComparator.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /*
@@ -70125,7 +69952,7 @@ function isLessThan(lhs, rhs) {
     return false;
 }
 //# sourceMappingURL=SharedKeyComparator.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/StorageSharedKeyCredentialPolicy.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/StorageSharedKeyCredentialPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -70271,7 +70098,7 @@ class StorageSharedKeyCredentialPolicy extends CredentialPolicy {
     }
 }
 //# sourceMappingURL=StorageSharedKeyCredentialPolicy.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/credentials/StorageSharedKeyCredential.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/credentials/StorageSharedKeyCredential.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -70320,7 +70147,7 @@ class StorageSharedKeyCredential extends Credential {
     }
 }
 //# sourceMappingURL=StorageSharedKeyCredential.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/log.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/log.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -70329,7 +70156,7 @@ class StorageSharedKeyCredential extends Credential {
  */
 const storage_common_dist_esm_log_logger = esm_createClientLogger("storage-common");
 //# sourceMappingURL=log.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicyType.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicyType.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -70347,7 +70174,7 @@ var StorageRetryPolicyType;
     StorageRetryPolicyType[StorageRetryPolicyType["FIXED"] = 1] = "FIXED";
 })(StorageRetryPolicyType || (StorageRetryPolicyType = {}));
 //# sourceMappingURL=StorageRetryPolicyType.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicy.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -70566,7 +70393,7 @@ class StorageRetryPolicy extends BaseRequestPolicy {
     }
 }
 //# sourceMappingURL=StorageRetryPolicy.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/StorageRetryPolicyFactory.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/StorageRetryPolicyFactory.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -70595,7 +70422,7 @@ class StorageRetryPolicyFactory {
     }
 }
 //# sourceMappingURL=StorageRetryPolicyFactory.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/StorageBrowserPolicyV2.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/StorageBrowserPolicyV2.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -70617,7 +70444,7 @@ function storageBrowserPolicy() {
     };
 }
 //# sourceMappingURL=StorageBrowserPolicyV2.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/StorageCorrectContentLengthPolicy.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/StorageCorrectContentLengthPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -70645,7 +70472,7 @@ function storageCorrectContentLengthPolicy() {
     };
 }
 //# sourceMappingURL=StorageCorrectContentLengthPolicy.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicyV2.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/StorageRetryPolicyV2.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -70810,7 +70637,7 @@ function storageRetryPolicy(options = {}) {
     };
 }
 //# sourceMappingURL=StorageRetryPolicyV2.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/StorageSharedKeyCredentialPolicyV2.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/StorageSharedKeyCredentialPolicyV2.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -70943,7 +70770,7 @@ function storageSharedKeyCredentialPolicy(options) {
     };
 }
 //# sourceMappingURL=StorageSharedKeyCredentialPolicyV2.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/policies/StorageRequestFailureDetailsParserPolicy.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/policies/StorageRequestFailureDetailsParserPolicy.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -70990,7 +70817,7 @@ function storageRequestFailureDetailsParserPolicy() {
     };
 }
 //# sourceMappingURL=StorageRequestFailureDetailsParserPolicy.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/credentials/UserDelegationKeyCredential.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/credentials/UserDelegationKeyCredential.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -71033,7 +70860,7 @@ class UserDelegationKeyCredential {
     }
 }
 //# sourceMappingURL=UserDelegationKeyCredential.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/indexPlatform.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/indexPlatform.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -71061,12 +70888,12 @@ class UserDelegationKeyCredential {
 
 
 //# sourceMappingURL=indexPlatform.js.map
-;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2_supports-color@8.1.1__supports-color@8.1.1/node_modules/@azure/storage-common/dist/esm/index.js
+;// ./node_modules/.pnpm/@azure+storage-common@12.5.0_@azure+core-client@1.11.2/node_modules/@azure/storage-common/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/utils/constants.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/utils/constants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const esm_utils_constants_SDK_VERSION = "12.31.0";
@@ -71293,7 +71120,7 @@ const constants_PathStylePorts = [
     "11104",
 ];
 //# sourceMappingURL=constants.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/Pipeline.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/Pipeline.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -71565,7 +71392,7 @@ function isCoreHttpPolicyFactory(factory) {
     });
 }
 //# sourceMappingURL=Pipeline.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/models/index.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/models/index.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -71830,7 +71657,7 @@ var KnownStorageErrorCode;
     KnownStorageErrorCode["BlobAccessTierNotSupportedForAccountType"] = "BlobAccessTierNotSupportedForAccountType";
 })(KnownStorageErrorCode || (KnownStorageErrorCode = {}));
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/models/mappers.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/models/mappers.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -80161,7 +79988,7 @@ const BlockBlobGetBlockListExceptionHeaders = {
     },
 };
 //# sourceMappingURL=mappers.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/models/parameters.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/models/parameters.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -81836,7 +81663,7 @@ const listType = {
     },
 };
 //# sourceMappingURL=parameters.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/service.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/service.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -82161,7 +81988,7 @@ const filterBlobsOperationSpec = {
     serializer: xmlSerializer,
 };
 //# sourceMappingURL=service.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/container.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/container.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -82878,7 +82705,7 @@ const container_getAccountInfoOperationSpec = {
     serializer: container_xmlSerializer,
 };
 //# sourceMappingURL=container.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/blob.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/blob.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -83909,7 +83736,7 @@ const setTagsOperationSpec = {
     serializer: blob_xmlSerializer,
 };
 //# sourceMappingURL=blob.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/pageBlob.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/pageBlob.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -84368,7 +84195,7 @@ const copyIncrementalOperationSpec = {
     serializer: pageBlob_xmlSerializer,
 };
 //# sourceMappingURL=pageBlob.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/appendBlob.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/appendBlob.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -84592,7 +84419,7 @@ const sealOperationSpec = {
     serializer: appendBlob_xmlSerializer,
 };
 //# sourceMappingURL=appendBlob.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/blockBlob.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/blockBlob.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -84961,7 +84788,7 @@ const getBlockListOperationSpec = {
     serializer: blockBlob_xmlSerializer,
 };
 //# sourceMappingURL=blockBlob.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/index.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/operations/index.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -84976,7 +84803,7 @@ const getBlockListOperationSpec = {
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/storageClient.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/storageClient.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -85038,7 +84865,7 @@ class StorageClient extends ExtendedServiceClient {
     blockBlob;
 }
 //# sourceMappingURL=storageClient.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generated/src/index.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generated/src/index.js
 /*
  * Copyright (c) Microsoft Corporation.
  * Licensed under the MIT License.
@@ -85050,7 +84877,7 @@ class StorageClient extends ExtendedServiceClient {
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/StorageContextClient.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/StorageContextClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -85068,7 +84895,7 @@ class StorageContextClient extends StorageClient {
     }
 }
 //# sourceMappingURL=StorageContextClient.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/utils/utils.common.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/utils/utils.common.js
 /* unused harmony import specifier */ var utils_utils_common_createHttpHeaders;
 /* unused harmony import specifier */ var utils_common_isNodeLike;
 /* unused harmony import specifier */ var utils_utils_common_URLConstants;
@@ -85842,7 +85669,7 @@ function utils_common_assertResponse(response) {
     throw new TypeError(`Unexpected response object ${response}`);
 }
 //# sourceMappingURL=utils.common.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/StorageClient.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/StorageClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -85895,7 +85722,7 @@ class StorageClient_StorageClient {
     }
 }
 //# sourceMappingURL=StorageClient.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/utils/tracing.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/utils/tracing.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -85910,7 +85737,7 @@ const tracingClient = createTracingClient({
     namespace: "Microsoft.Storage",
 });
 //# sourceMappingURL=tracing.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/sas/BlobSASPermissions.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/sas/BlobSASPermissions.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -86104,7 +85931,7 @@ class BlobSASPermissions {
     }
 }
 //# sourceMappingURL=BlobSASPermissions.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/sas/ContainerSASPermissions.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/sas/ContainerSASPermissions.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -86324,7 +86151,7 @@ class ContainerSASPermissions {
     }
 }
 //# sourceMappingURL=ContainerSASPermissions.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/sas/SasIPRange.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/sas/SasIPRange.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -86338,7 +86165,7 @@ function ipRangeToString(ipRange) {
     return ipRange.end ? `${ipRange.start}-${ipRange.end}` : ipRange.start;
 }
 //# sourceMappingURL=SasIPRange.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/sas/SASQueryParameters.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/sas/SASQueryParameters.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -86702,7 +86529,7 @@ class SASQueryParameters {
     }
 }
 //# sourceMappingURL=SASQueryParameters.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/sas/BlobSASSignatureValues.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/sas/BlobSASSignatureValues.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -87369,7 +87196,7 @@ function SASSignatureValuesSanityCheckAndAutofill(blobSASSignatureValues) {
     return blobSASSignatureValues;
 }
 //# sourceMappingURL=BlobSASSignatureValues.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/BlobLeaseClient.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/BlobLeaseClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -87571,7 +87398,7 @@ class BlobLeaseClient {
     }
 }
 //# sourceMappingURL=BlobLeaseClient.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/utils/RetriableReadableStream.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/utils/RetriableReadableStream.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -87699,7 +87526,7 @@ class RetriableReadableStream extends __WEBPACK_EXTERNAL_MODULE_node_stream_6298
     }
 }
 //# sourceMappingURL=RetriableReadableStream.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/BlobDownloadResponse.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/BlobDownloadResponse.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -88165,7 +87992,7 @@ class BlobDownloadResponse {
     }
 }
 //# sourceMappingURL=BlobDownloadResponse.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroConstants.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroConstants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 const AVRO_SYNC_MARKER_SIZE = 16;
@@ -88173,7 +88000,7 @@ const AVRO_INIT_BYTES = new Uint8Array([79, 98, 106, 1]);
 const AVRO_CODEC_KEY = "avro.codec";
 const AVRO_SCHEMA_KEY = "avro.schema";
 //# sourceMappingURL=AvroConstants.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroParser.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroParser.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 class AvroParser {
@@ -88497,7 +88324,7 @@ class AvroRecordType extends AvroType {
     }
 }
 //# sourceMappingURL=AvroParser.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/internal-avro/utils/utils.common.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/internal-avro/utils/utils.common.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 function arraysEqual(a, b) {
@@ -88514,7 +88341,7 @@ function arraysEqual(a, b) {
     return true;
 }
 //# sourceMappingURL=utils.common.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReader.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReader.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 // TODO: Do a review of non-interfaces
@@ -88631,7 +88458,7 @@ class AvroReader {
     }
 }
 //# sourceMappingURL=AvroReader.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReadable.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReadable.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 class AvroReadable {
@@ -88639,7 +88466,7 @@ class AvroReadable {
 //# sourceMappingURL=AvroReadable.js.map
 ;// external "buffer"
 
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReadableFromStream.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/internal-avro/AvroReadableFromStream.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -88726,14 +88553,14 @@ class AvroReadableFromStream extends AvroReadable {
     }
 }
 //# sourceMappingURL=AvroReadableFromStream.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/internal-avro/index.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/internal-avro/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/utils/BlobQuickQueryStream.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/utils/BlobQuickQueryStream.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -88850,7 +88677,7 @@ class BlobQuickQueryStream extends __WEBPACK_EXTERNAL_MODULE_node_stream_6298083
     }
 }
 //# sourceMappingURL=BlobQuickQueryStream.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/BlobQueryResponse.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/BlobQueryResponse.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -89220,7 +89047,7 @@ class BlobQueryResponse {
     }
 }
 //# sourceMappingURL=BlobQueryResponse.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/models.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/models.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -89336,7 +89163,7 @@ function getBlobServiceAccountAudience(storageAccountName) {
     return `https://${storageAccountName}.blob.core.windows.net/.default`;
 }
 //# sourceMappingURL=models.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/PageBlobRangeResponse.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/PageBlobRangeResponse.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -89368,7 +89195,7 @@ function rangeResponseFromModel(response) {
     };
 }
 //# sourceMappingURL=PageBlobRangeResponse.js.map
-;// ./node_modules/.pnpm/@azure+core-lro@2.7.2_supports-color@8.1.1/node_modules/@azure/core-lro/dist/esm/logger.js
+;// ./node_modules/.pnpm/@azure+core-lro@2.7.2/node_modules/@azure/core-lro/dist/esm/logger.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -89378,7 +89205,7 @@ function rangeResponseFromModel(response) {
  */
 const logger_logger = esm_createClientLogger("core-lro");
 //# sourceMappingURL=logger.js.map
-;// ./node_modules/.pnpm/@azure+core-lro@2.7.2_supports-color@8.1.1/node_modules/@azure/core-lro/dist/esm/poller/constants.js
+;// ./node_modules/.pnpm/@azure+core-lro@2.7.2/node_modules/@azure/core-lro/dist/esm/poller/constants.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 /**
@@ -89390,7 +89217,7 @@ const POLL_INTERVAL_IN_MS = 2000;
  */
 const terminalStates = ["succeeded", "canceled", "failed"];
 //# sourceMappingURL=constants.js.map
-;// ./node_modules/.pnpm/@azure+core-lro@2.7.2_supports-color@8.1.1/node_modules/@azure/core-lro/dist/esm/poller/operation.js
+;// ./node_modules/.pnpm/@azure+core-lro@2.7.2/node_modules/@azure/core-lro/dist/esm/poller/operation.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -89557,7 +89384,7 @@ async function pollOperation(inputs) {
     }
 }
 //# sourceMappingURL=operation.js.map
-;// ./node_modules/.pnpm/@azure+core-lro@2.7.2_supports-color@8.1.1/node_modules/@azure/core-lro/dist/esm/http/operation.js
+;// ./node_modules/.pnpm/@azure+core-lro@2.7.2/node_modules/@azure/core-lro/dist/esm/http/operation.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -89840,7 +89667,7 @@ async function pollHttpOperation(inputs) {
     });
 }
 //# sourceMappingURL=operation.js.map
-;// ./node_modules/.pnpm/@azure+core-lro@2.7.2_supports-color@8.1.1/node_modules/@azure/core-lro/dist/esm/poller/poller.js
+;// ./node_modules/.pnpm/@azure+core-lro@2.7.2/node_modules/@azure/core-lro/dist/esm/poller/poller.js
 /* unused harmony import specifier */ var poller_deserializeState;
 /* unused harmony import specifier */ var poller_initOperation;
 /* unused harmony import specifier */ var poller_pollOperation;
@@ -90016,7 +89843,7 @@ function buildCreatePoller(inputs) {
     };
 }
 //# sourceMappingURL=poller.js.map
-;// ./node_modules/.pnpm/@azure+core-lro@2.7.2_supports-color@8.1.1/node_modules/@azure/core-lro/dist/esm/http/poller.js
+;// ./node_modules/.pnpm/@azure+core-lro@2.7.2/node_modules/@azure/core-lro/dist/esm/http/poller.js
 /* unused harmony import specifier */ var poller_getStatusFromInitialResponse;
 /* unused harmony import specifier */ var poller_getOperationStatus;
 /* unused harmony import specifier */ var poller_isOperationError;
@@ -90070,7 +89897,7 @@ async function createHttpPoller(lro, options) {
     });
 }
 //# sourceMappingURL=poller.js.map
-;// ./node_modules/.pnpm/@azure+core-lro@2.7.2_supports-color@8.1.1/node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/operation.js
+;// ./node_modules/.pnpm/@azure+core-lro@2.7.2/node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/operation.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -90155,7 +89982,7 @@ class GenericPollOperation {
     }
 }
 //# sourceMappingURL=operation.js.map
-;// ./node_modules/.pnpm/@azure+core-lro@2.7.2_supports-color@8.1.1/node_modules/@azure/core-lro/dist/esm/legacy/poller.js
+;// ./node_modules/.pnpm/@azure+core-lro@2.7.2/node_modules/@azure/core-lro/dist/esm/legacy/poller.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 /**
@@ -90553,7 +90380,7 @@ class Poller {
     }
 }
 //# sourceMappingURL=poller.js.map
-;// ./node_modules/.pnpm/@azure+core-lro@2.7.2_supports-color@8.1.1/node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/lroEngine.js
+;// ./node_modules/.pnpm/@azure+core-lro@2.7.2/node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/lroEngine.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -90583,12 +90410,12 @@ class LroEngine extends Poller {
     }
 }
 //# sourceMappingURL=lroEngine.js.map
-;// ./node_modules/.pnpm/@azure+core-lro@2.7.2_supports-color@8.1.1/node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/index.js
+;// ./node_modules/.pnpm/@azure+core-lro@2.7.2/node_modules/@azure/core-lro/dist/esm/legacy/lroEngine/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+core-lro@2.7.2_supports-color@8.1.1/node_modules/@azure/core-lro/dist/esm/index.js
+;// ./node_modules/.pnpm/@azure+core-lro@2.7.2/node_modules/@azure/core-lro/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
@@ -90608,7 +90435,7 @@ class LroEngine extends Poller {
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/pollers/BlobStartCopyFromUrlPoller.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/pollers/BlobStartCopyFromUrlPoller.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -90743,7 +90570,7 @@ function makeBlobBeginCopyFromURLPollOperation(state) {
     };
 }
 //# sourceMappingURL=BlobStartCopyFromUrlPoller.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/Range.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/Range.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -90765,7 +90592,7 @@ function rangeToString(iRange) {
         : `bytes=${iRange.offset}-`;
 }
 //# sourceMappingURL=Range.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/utils/Batch.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/utils/Batch.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 // In browser, during webpack or browserify bundling, this module will be replaced by 'events'
@@ -90898,7 +90725,7 @@ class Batch {
 //# sourceMappingURL=Batch.js.map
 ;// external "node:fs"
 
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/utils/utils.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/utils/utils.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -91031,7 +90858,7 @@ async function readStreamToLocalFile(rs, file) {
 const fsStat = __WEBPACK_EXTERNAL_MODULE_node_util_1f093676_default__.promisify(__WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_default__.stat);
 const fsCreateReadStream = __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_default__.createReadStream;
 //# sourceMappingURL=utils.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/Clients.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/Clients.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -93877,7 +93704,7 @@ class PageBlobClient extends BlobClient {
     }
 }
 //# sourceMappingURL=Clients.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/BatchUtils.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/BatchUtils.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -93893,7 +93720,7 @@ function utf8ByteLength(str) {
     return Buffer.byteLength(str);
 }
 //# sourceMappingURL=BatchUtils.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/BatchResponseParser.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/BatchResponseParser.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -94036,7 +93863,7 @@ class BatchResponseParser {
     }
 }
 //# sourceMappingURL=BatchResponseParser.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/utils/Mutex.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/utils/Mutex.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 var MutexLockStatus;
@@ -94102,7 +93929,7 @@ class Mutex {
     }
 }
 //# sourceMappingURL=Mutex.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/BlobBatch.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/BlobBatch.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -94377,7 +94204,7 @@ function batchHeaderFilterPolicy() {
     };
 }
 //# sourceMappingURL=BlobBatch.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/BlobBatchClient.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/BlobBatchClient.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -94550,7 +94377,7 @@ class BlobBatchClient {
     }
 }
 //# sourceMappingURL=BlobBatchClient.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/ContainerClient.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/ContainerClient.js
 
 
 
@@ -95844,7 +95671,7 @@ class ContainerClient extends StorageClient_StorageClient {
     }
 }
 //# sourceMappingURL=ContainerClient.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/sas/AccountSASPermissions.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/sas/AccountSASPermissions.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -96070,7 +95897,7 @@ class AccountSASPermissions {
     }
 }
 //# sourceMappingURL=AccountSASPermissions.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/sas/AccountSASResourceTypes.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/sas/AccountSASResourceTypes.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -96141,7 +95968,7 @@ class AccountSASResourceTypes {
     }
 }
 //# sourceMappingURL=AccountSASResourceTypes.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/sas/AccountSASServices.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/sas/AccountSASServices.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /**
@@ -96220,7 +96047,7 @@ class AccountSASServices {
     }
 }
 //# sourceMappingURL=AccountSASServices.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/sas/AccountSASSignatureValues.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/sas/AccountSASSignatureValues.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -96321,7 +96148,7 @@ function generateAccountSASQueryParametersInternal(accountSASSignatureValues, sh
     };
 }
 //# sourceMappingURL=AccountSASSignatureValues.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/BlobServiceClient.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/BlobServiceClient.js
 
 
 
@@ -97024,7 +96851,7 @@ class BlobServiceClient extends StorageClient_StorageClient {
     }
 }
 //# sourceMappingURL=BlobServiceClient.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/generatedModels.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/generatedModels.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 /** Known values of {@link EncryptionAlgorithmType} that the service accepts. */
@@ -97033,7 +96860,7 @@ var generatedModels_KnownEncryptionAlgorithmType;
     KnownEncryptionAlgorithmType["AES256"] = "AES256";
 })(generatedModels_KnownEncryptionAlgorithmType || (generatedModels_KnownEncryptionAlgorithmType = {}));
 //# sourceMappingURL=generatedModels.js.map
-;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0_supports-color@8.1.1/node_modules/@azure/storage-blob/dist/esm/index.js
+;// ./node_modules/.pnpm/@azure+storage-blob@12.31.0/node_modules/@azure/storage-blob/dist/esm/index.js
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
@@ -97059,7 +96886,7 @@ var generatedModels_KnownEncryptionAlgorithmType;
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/shared/errors.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/shared/errors.js
 class FilesNotFoundError extends Error {
     constructor(files = []) {
         let message = 'No files were found to upload';
@@ -97127,7 +96954,7 @@ class RateLimitError extends Error {
     }
 }
 //# sourceMappingURL=errors.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/uploadUtils.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/uploadUtils.js
 var uploadUtils_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -97267,7 +97094,7 @@ function uploadCacheArchiveSDK(signedUploadURL, archivePath, options) {
     });
 }
 //# sourceMappingURL=uploadUtils.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/requestUtils.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/requestUtils.js
 var requestUtils_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -97373,7 +97200,7 @@ function retryHttpClientResponse(name_1, method_1) {
     });
 }
 //# sourceMappingURL=requestUtils.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/downloadUtils.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/downloadUtils.js
 var downloadUtils_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -97721,7 +97548,7 @@ const promiseWithTimeout = (timeoutMs, promise) => downloadUtils_awaiter(void 0,
     });
 });
 //# sourceMappingURL=downloadUtils.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/options.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/options.js
 
 /**
  * Returns a copy of the upload options with defaults filled in.
@@ -97811,7 +97638,7 @@ function getDownloadOptions(copy) {
     return result;
 }
 //# sourceMappingURL=options.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/config.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/config.js
 function isGhes() {
     const ghUrl = new URL(process.env['GITHUB_SERVER_URL'] || 'https://github.com');
     const hostname = ghUrl.hostname.trimEnd().toUpperCase();
@@ -97861,9 +97688,9 @@ function getCacheServiceURL() {
     }
 }
 //# sourceMappingURL=config.js.map
-// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/shared/package-version.cjs
-var package_version = __nccwpck_require__(9334);
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/shared/user-agent.js
+// EXTERNAL MODULE: ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/shared/package-version.cjs
+var package_version = __nccwpck_require__(7521);
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/shared/user-agent.js
 
 /**
  * Ensure that this User Agent String is used in all HTTP calls so that we can monitor telemetry between different versions of this package
@@ -97872,7 +97699,7 @@ function user_agent_getUserAgentString() {
     return `@actions/cache-${package_version.version}`;
 }
 //# sourceMappingURL=user-agent.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/cacheHttpClient.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/cacheHttpClient.js
 var cacheHttpClient_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -98110,7 +97937,7 @@ function saveCache(cacheId, archivePath, signedUploadURL, options) {
 var commonjs = __nccwpck_require__(3139);
 // EXTERNAL MODULE: ./node_modules/.pnpm/@protobuf-ts+runtime@2.11.1/node_modules/@protobuf-ts/runtime/build/commonjs/index.js
 var build_commonjs = __nccwpck_require__(4323);
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/generated/results/entities/v1/cachescope.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/generated/results/entities/v1/cachescope.js
 
 
 
@@ -98171,7 +97998,7 @@ class CacheScope$Type extends build_commonjs.MessageType {
  */
 const CacheScope = new CacheScope$Type();
 //# sourceMappingURL=cachescope.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/generated/results/entities/v1/cachemetadata.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/generated/results/entities/v1/cachemetadata.js
 
 
 
@@ -98233,7 +98060,7 @@ class CacheMetadata$Type extends build_commonjs.MessageType {
  */
 const CacheMetadata = new CacheMetadata$Type();
 //# sourceMappingURL=cachemetadata.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/generated/results/api/v1/cache.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/generated/results/api/v1/cache.js
 // @generated by protobuf-ts 2.9.1 with parameter long_type_string,client_none,generate_dependencies
 // @generated from protobuf file "results/api/v1/cache.proto" (package "github.actions.results.api.v1", syntax proto3)
 // tslint:disable
@@ -98633,7 +98460,7 @@ const CacheService = new commonjs/* ServiceType */.C0("github.actions.results.ap
     { name: "GetCacheEntryDownloadURL", options: {}, I: GetCacheEntryDownloadURLRequest, O: GetCacheEntryDownloadURLResponse }
 ]);
 //# sourceMappingURL=cache.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/generated/results/api/v1/cache.twirp-client.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/generated/results/api/v1/cache.twirp-client.js
 /* unused harmony import specifier */ var cache_twirp_client_CreateCacheEntryRequest;
 /* unused harmony import specifier */ var cache_twirp_client_CreateCacheEntryResponse;
 /* unused harmony import specifier */ var cache_twirp_client_FinalizeCacheEntryUploadRequest;
@@ -98703,7 +98530,7 @@ class CacheServiceClientProtobuf {
     }
 }
 //# sourceMappingURL=cache.twirp-client.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/shared/util.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/shared/util.js
 
 /**
  * Masks the `sig` parameter in a URL and sets it as a secret.
@@ -98773,7 +98600,7 @@ function maskSecretUrls(body) {
     }
 }
 //# sourceMappingURL=util.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/shared/cacheTwirpClient.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/shared/cacheTwirpClient.js
 var cacheTwirpClient_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -98946,7 +98773,7 @@ function internalCacheTwirpClient(options) {
     return new CacheServiceClientJSON(client);
 }
 //# sourceMappingURL=cacheTwirpClient.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/internal/tar.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/internal/tar.js
 var tar_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -99214,7 +99041,7 @@ function createTar(archiveFolder, sourceDirectories, compressionMethod) {
     });
 }
 //# sourceMappingURL=tar.js.map
-;// ./node_modules/.pnpm/@actions+cache@6.3.0_supports-color@8.1.1/node_modules/@actions/cache/lib/cache.js
+;// ./node_modules/.pnpm/@actions+cache@6.3.0/node_modules/@actions/cache/lib/cache.js
 /* unused harmony import specifier */ var cache_getCacheServiceVersion;
 var cache_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
