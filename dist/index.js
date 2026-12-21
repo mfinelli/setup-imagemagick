@@ -43,7 +43,8 @@ const LINUX_URL_BASE = "https://github.com/ImageMagick/ImageMagick";
 function getLatestVersionUrl() {
     return __awaiter(this, void 0, void 0, function* () {
         return new Promise((resolve, reject) => {
-            https.get(`${LINUX_URL_BASE}/releases/latest`, (res) => {
+            https
+                .get(`${LINUX_URL_BASE}/releases/latest`, (res) => {
                 const { statusCode } = res;
                 if (statusCode !== 302) {
                     reject(new Error(`Unable to get latest release (status code: ${statusCode}`));
@@ -54,7 +55,8 @@ function getLatestVersionUrl() {
                 else {
                     resolve(String(res.headers["location"]));
                 }
-            }).on("error", reject);
+            })
+                .on("error", reject);
         });
     });
 }
