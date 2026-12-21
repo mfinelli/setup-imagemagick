@@ -23,33 +23,29 @@ import * as path from "path";
 import * as tc from "@actions/tool-cache";
 import * as https from "https";
 
-import { extractVersionFromUrl } from "./util";
+import { extractVersionFromUrl } from "./util.js";
 
 const LINUX_URL_BASE = "https://github.com/ImageMagick/ImageMagick";
 
 async function getLatestVersionUrl(): Promise<string> {
   return new Promise((resolve, reject) => {
-    https
-      .get(`${LINUX_URL_BASE}/releases/latest`, (res) => {
-        const { statusCode } = res;
+    https.get(`${LINUX_URL_BASE}/releases/latest`, (res) => {
+      const { statusCode } = res;
 
-        if (statusCode !== 302) {
-          reject(
-            new Error(
-              `Unable to get latest release (status code: ${statusCode}`,
-            ),
-          );
-        } else if (String(res.headers["location"]) === "") {
-          reject(
-            new Error(
-              `Unable to get latest release (location: ${res.headers["location"]})`,
-            ),
-          );
-        } else {
-          resolve(String(res.headers["location"]));
-        }
-      })
-      .on("error", reject);
+      if (statusCode !== 302) {
+        reject(
+          new Error(`Unable to get latest release (status code: ${statusCode}`),
+        );
+      } else if (String(res.headers["location"]) === "") {
+        reject(
+          new Error(
+            `Unable to get latest release (location: ${res.headers["location"]})`,
+          ),
+        );
+      } else {
+        resolve(String(res.headers["location"]));
+      }
+    });
   });
 }
 
